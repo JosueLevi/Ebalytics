@@ -50,9 +50,9 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
         <rect width="400" height="800" fill="#10367D" />
-        <circle cx="330" cy="170" r="170" fill="#2e5bb5" />
-        <circle cx="330" cy="170" r="70" fill="#10367D" />
-        <rect x="160" y="160" width="240" height="20" fill="#10367D" />
+        <circle cx="150" cy="190" r="120" fill="#2e5bb5" />
+        <circle cx="150" cy="190" r="50" fill="#10367D" />
+        <rect x="150" y="180" width="130" height="20" fill="#10367D" />
         <g class="rise">
           <rect x="40" y="560" width="70" height="180" rx="14" fill="#F7F9FC" opacity=".8" />
           <rect x="130" y="460" width="70" height="280" rx="14" fill="#F7F9FC" opacity=".9" />
@@ -107,8 +107,8 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
       <article class="acard">
         <div class={`aimg ${a.shape}`} aria-hidden="true">
           {a.shape === 'a'
-            ? <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#dce8ff" /><circle cx="100" cy="120" r="70" fill="#10367D" /><rect x="40" y="200" width="120" height="70" rx="14" fill="#fff" /><rect x="56" y="240" width="16" height="18" rx="3" fill="#8fb3f0" /><rect x="80" y="228" width="16" height="30" rx="3" fill="#2e5bb5" /><rect x="104" y="216" width="16" height="42" rx="3" fill="#10367D" /><path d="M128 212 H148 V232 Z" fill="#C7F464" /></svg>
-            : <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#C7F464" /><rect x="30" y="60" width="140" height="100" rx="16" fill="#10367D" /><path d="M46 140 L76 112 L100 124 L150 82" fill="none" stroke="#C7F464" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><rect x="30" y="176" width="64" height="64" rx="16" fill="#2e5bb5" /><rect x="106" y="176" width="64" height="64" rx="16" fill="#fff" /><path d="M120 222 L138 194 L156 222 Z" fill="#10367D" /><circle cx="62" cy="208" r="16" fill="#fff" /></svg>}
+            ? <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet"><rect width="200" height="300" fill="#dce8ff" /><circle cx="100" cy="120" r="70" fill="#10367D" /><rect x="40" y="200" width="120" height="70" rx="14" fill="#fff" /><rect x="56" y="240" width="16" height="18" rx="3" fill="#8fb3f0" /><rect x="80" y="228" width="16" height="30" rx="3" fill="#2e5bb5" /><rect x="104" y="216" width="16" height="42" rx="3" fill="#10367D" /><path d="M128 212 H148 V232 Z" fill="#C7F464" /></svg>
+            : <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet"><rect width="200" height="300" fill="#C7F464" /><rect x="30" y="60" width="140" height="100" rx="16" fill="#10367D" /><path d="M46 140 L76 112 L100 124 L150 82" fill="none" stroke="#C7F464" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><rect x="30" y="176" width="64" height="64" rx="16" fill="#2e5bb5" /><rect x="106" y="176" width="64" height="64" rx="16" fill="#fff" /><path d="M120 222 L138 194 L156 222 Z" fill="#10367D" /><circle cx="62" cy="208" r="16" fill="#fff" /></svg>}
         </div>
         <div class="atext">
           <h3>{a.title}</h3>
@@ -311,6 +311,7 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .aud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px; }
   .acard { background: #fff; border-radius: var(--r); overflow: hidden; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); min-height: 420px; }
   .aimg { position: relative; }
+  .aimg.a { background: #dce8ff; } .aimg.b { background: #C7F464; }
   .aimg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .atext { padding: clamp(26px, 3vw, 44px); display: grid; gap: 14px; align-content: center; justify-items: start; }
   .atext .sub { font-weight: 600; color: var(--ink); }
@@ -387,12 +388,12 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
 
   @media (max-width: 1100px) {
     .acard { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .aimg { aspect-ratio: 16 / 7; }
+    .aimg { aspect-ratio: 16 / 8; }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
-    .art { border-radius: var(--r) var(--r) 0 0; margin: 0 0 calc(-1 * var(--r)); aspect-ratio: 16 / 9; order: 0; }
+    .art { border-radius: var(--r) var(--r) 0 0; margin: 0 0 calc(-1 * var(--r)); height: clamp(300px, 60vw, 460px); }
     .art svg { height: 100%; }
     .intro { padding-top: clamp(56px, 8vw, 80px); }
     .sgrid, .mgrid { grid-template-columns: minmax(0, 1fr); }
