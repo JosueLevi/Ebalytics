@@ -14,6 +14,9 @@ export const SITE = {
   // URL de un servicio de formularios (Formspree, Basin, etc.). Vacío = formulario en modo vista previa.
   formEndpoint: '',
   newsletterEndpoint: '',
+  // Video de portada: sube el archivo a public/video/ y escribe aquí su ruta, ej. '/video/portada.mp4'
+  heroVideo: '',
+  heroPoster: '', // imagen que se ve mientras carga el video, ej. '/video/portada.jpg'
   // Activa cuando tengas testimonios reales en src/data/testimonios.ts
   showTestimonials: false,
 };
