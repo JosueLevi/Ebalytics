@@ -207,7 +207,7 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
           <path d="M0 0 H-120 A120 120 0 0 1 0 -120 Z" fill="#2e5bb5" />
           <path d="M0 -120 V120 M-120 0 H120" stroke="#10367D" stroke-width="5" />
           <circle r="22" fill="#10367D" stroke="#fff" stroke-width="4" />
-          <g font-family="Barlow, sans-serif" font-weight="600" font-size="19" text-anchor="middle">
+          <g font-family="Barlow, sans-serif" font-weight="700" font-size="19" text-anchor="middle">
             <text x="60" y="-48" fill="#0a2559">Planificar</text>
             <text x="58" y="66" fill="#0a2559">Hacer</text>
             <text x="-60" y="66" fill="#0a2559">Verificar</text>
@@ -293,8 +293,8 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .clock { position: absolute; left: clamp(20px, 3vw, 40px); bottom: 26px; color: #fff; margin: 0; }
   .intro { position: relative; z-index: 1; background: var(--ice); border-radius: var(--r); overflow: hidden; display: flex; align-items: center; padding: clamp(120px, 12vw, 150px) clamp(28px, 6vw, 110px) clamp(64px, 7vw, 110px); }
   .intro .in { max-width: 720px; display: grid; gap: 16px; }
-  .intro h1 { color: var(--deep); margin-bottom: 10px; font-size: clamp(36px, 4.4vw, 60px); font-weight: 600; }
-  .intro .sub { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #22365f; max-width: 34em; }
+  .intro h1 { color: var(--deep); margin-bottom: 10px; font-size: clamp(32px, 4.4vw, 54px); font-weight: 700; }
+  .intro .sub { font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; color: #22365f; max-width: 34em; }
   .sectors-tags { color: var(--navy); margin-top: 4px; }
   .intro a:not(.btn) { color: var(--royal); }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
@@ -327,17 +327,17 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .demo { display: grid; gap: 12px; align-content: start; }
   .demo p { color: var(--mute); }
   .demo .tags { color: var(--ink); }
-  .demo h3 { font: 700 15px var(--text); letter-spacing: .02em; text-transform: uppercase; margin-top: 8px; }
+  .demo h3 { font: 700 14px var(--text); letter-spacing: .02em; text-transform: uppercase; margin-top: 8px; }
   .thumb { aspect-ratio: 16 / 10; border-radius: 22px; background: var(--ice); overflow: hidden; display: grid; align-items: center; box-shadow: 0 14px 30px -18px rgba(7, 26, 64, .5); }
   .thumb svg { width: 100%; height: 100%; display: block; }
   .thumb.line svg { align-self: end; }
   .thumb.bars { background: #fff; } .thumb.grid { background: var(--navy); } .thumb.donut { background: #fff; }
   .fn, .hb { padding: 14px 18px; display: grid; gap: 6px; }
-  .fn span { justify-self: center; background: var(--navy); color: #fff; border-radius: 10px; padding: 4px 0; min-width: max-content; padding-inline: 10px; text-align: center; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .fn span { justify-self: center; background: var(--navy); color: #fff; border-radius: 10px; padding: 4px 0; min-width: max-content; padding-inline: 10px; text-align: center; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .fn span:last-child { background: var(--lime); color: var(--deep); }
   .hb span { display: block; background: var(--royal); border-radius: 8px; padding: 4px 10px; min-width: max-content; }
   .hb span:first-child { background: var(--navy); }
-  .hb b { color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .hb b { color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .gr { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding: 18px 22px; }
   .gr i { aspect-ratio: 1; border-radius: 6px; background: var(--royal); }
   .gr i.l { background: var(--lime); } .gr i.w { background: #fff; }
@@ -353,9 +353,9 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .svc.lime { background: var(--lime); }
   .svc.royal { background: var(--royal); color: #fff; }
   .svc.sky { background: var(--sky); }
-  .svc h3 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; }
+  .svc h3 { font-size: clamp(22px, 2.2vw, 27px); font-weight: 700; }
   .ic { width: 64px; height: 64px; }
-  .svc p { max-width: 28ch; font-size: 16px; }
+  .svc p { max-width: 28ch; font-size: 14px; }
   .svc .tags { justify-content: center; margin-top: auto; }
 
   /* sectores */
@@ -375,21 +375,21 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   @keyframes spin { to { transform: rotate(-360deg); } }
   .steps { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .steps li { background: rgba(255, 255, 255, .07); border-radius: 28px; padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
-  .steps .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 18px var(--display); }
-  .steps p { color: #cbd8f4; font-size: 15px; }
+  .steps .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--display); }
+  .steps p { color: #cbd8f4; font-size: 14px; }
   .steps .out { color: var(--lime); }
 
   /* blog */
-  .blog h2.small { font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; margin-bottom: 36px; }
+  .blog h2.small { font-size: clamp(22px, 2.4vw, 27px); font-weight: 500; margin-bottom: 36px; }
   .post { background: #dff0f7; border-radius: 28px; padding: 14px 14px 22px; text-decoration: none; display: grid; gap: 12px; align-content: start; transition: transform .25s, box-shadow .25s; }
   .post:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -20px rgba(7, 26, 64, .45); }
   .pimg { border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; }
   .pimg svg { width: 100%; height: 100%; display: block; }
-  .post h3 { font-size: 20px; font-weight: 500; padding: 0 8px; }
-  .post p { color: var(--mute); font-size: 15px; padding: 0 8px; }
+  .post h3 { font-size: 18px; font-weight: 500; padding: 0 8px; }
+  .post p { color: var(--mute); font-size: 14px; padding: 0 8px; }
   .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px; margin-top: 4px; }
   .post .tags { color: var(--royal); }
-  .arr { font-size: 22px; color: var(--ink); }
+  .arr { font-size: 20px; color: var(--ink); }
 
   @media (max-width: 1100px) {
     .acard { grid-template-columns: minmax(0, 1fr); min-height: 0; }
