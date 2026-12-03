@@ -9,8 +9,9 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   published?: Date;
+  heroNav?: boolean;
 }
-const { title, description = SITE.description, type = 'website', published } = Astro.props;
+const { title, description = SITE.description, type = 'website', published, heroNav = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
@@ -55,7 +56,7 @@ const org = {
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <Nav />
+    <Nav solid={!heroNav} />
     <main id="contenido">
       <slot />
     </main>

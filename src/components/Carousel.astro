@@ -1,0 +1,37 @@
+---
+// Carrusel con scroll nativo, puntos y flechas. Los hijos son las tarjetas.
+interface Props { id: string; count: number; more?: { href: string; label: string } }
+const { id, count, more } = Astro.props;
+---
+<div class="carousel" data-carousel={id}>
+  <div class="track" id={id} tabindex="0" aria-label="Desliza para ver más"><slot /></div>
+  <div class="cnav">
+    <div class="dots" aria-hidden="true">{Array.from({ length: count }, (_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+    {more ? <a class="btn line pill-sm" href={more.href}>{more.label}</a> : <span></span>}
+    <div class="arrows">
+      <button type="button" data-dir="-1" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+      <button type="button" data-dir="1" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
+    const track = c.querySelector<HTMLElement>('.track')!;
+    const dots = [...c.querySelectorAll('.dots i')];
+    const step = () => (track.firstElementChild as HTMLElement)?.offsetWidth + 24 || track.clientWidth;
+    c.querySelectorAll<HTMLButtonElement>('.arrows button').forEach((b) =>
+      b.addEventListener('click', () => track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' })),
+    );
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        track.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' });
+      }
+    });
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / step());
+      dots.forEach((d, j) => d.classList.toggle('on', j === Math.min(i, dots.length - 1)));
+    }, { passive: true });
+  });
+</script>

@@ -32,20 +32,7 @@ import { SITE } from '../config';
   </div>
 </section>
 
-<section class="panel ice news">
-  <div class="wrap n">
-    <div>
-      <h2>Recibe nuestros artículos</h2>
-      <p class="lead">Un correo al mes con ideas prácticas de inteligencia de negocio para pymes.</p>
-    </div>
-    <form id="news-form" data-endpoint={SITE.newsletterEndpoint} novalidate>
-      <label class="sr" for="n-correo">Correo electrónico</label>
-      <input id="n-correo" name="correo" type="email" placeholder="tu@empresa.com" autocomplete="email" required />
-      <button class="btn primary" type="submit">Suscribirme</button>
-      <p class="msg" role="status" hidden></p>
-    </form>
-  </div>
-</section>
+
 
 <script>
   const wire = (id: string, ok: string) => {
@@ -77,7 +64,6 @@ import { SITE } from '../config';
     });
   };
   wire('contact-form', 'Gracias. Te escribiremos pronto para agendar el diagnóstico.');
-  wire('news-form', 'Listo, ya estás suscrito.');
 </script>
 
 <style>
@@ -93,16 +79,9 @@ import { SITE } from '../config';
   #contact-form .btn { background: var(--navy); color: #fff; }
   .msg { font-size: 15px; background: color-mix(in srgb, var(--lime) 40%, #fff); color: var(--deep); border-radius: 14px; padding: 12px 16px; }
   .msg[hidden] { display: none; }
-  .news { padding-block: clamp(44px, 5vw, 72px); }
-  .n { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
-  .n h2 { font-size: clamp(28px, 3vw, 38px); color: var(--deep); }
-  .n .lead { margin-top: 10px; }
-  #news-form { display: flex; flex-wrap: wrap; gap: 10px; }
-  #news-form input { flex: 1 1 220px; border-radius: 999px; }
-  #news-form .msg { flex-basis: 100%; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 860px) {
-    .g, .n { grid-template-columns: minmax(0, 1fr); }
+    .g { grid-template-columns: minmax(0, 1fr); }
     #contact-form { margin-top: 0; }
   }
   @media (max-width: 520px) {
