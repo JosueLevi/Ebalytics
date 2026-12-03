@@ -1,0 +1,61 @@
+---
+import { SITE } from '../config';
+const year = new Date().getFullYear();
+const socials = [
+  { url: SITE.linkedin, label: 'LinkedIn' },
+  { url: SITE.facebook, label: 'Facebook' },
+  { url: SITE.tiktok, label: 'TikTok' },
+  { url: SITE.youtube, label: 'YouTube' },
+].filter((s) => s.url);
+---
+<footer>
+  <div class="cols">
+    <div>
+      <img src="/logo-white.svg" alt="ebalytics" width="160" height="44" class="logo" />
+      <p class="tag">Inteligencia de negocio y mejora continua para pymes.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        <li>{SITE.city}</li>
+        {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        {SITE.whatsapp && <li><a href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`}>WhatsApp {SITE.whatsapp}</a></li>}
+        {socials.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Servicios</h2>
+      <ul>
+        <li><a href="/#servicios">Reportes financieros</a></li>
+        <li><a href="/#servicios">Reportes comerciales</a></li>
+        <li><a href="/#servicios">Reportes operativos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ebalytics</h2>
+      <ul>
+        <li><a href="/#metodo">Cómo trabajamos</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/#contacto">Agenda un diagnóstico</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bar">
+    <span>© {year} Ebalytics</span>
+    <span>Power BI · SQL · Mejora continua</span>
+  </div>
+</footer>
+
+<style>
+  footer { color: #c5d4f3; padding: clamp(48px, 6vw, 80px) 0 10px; }
+  .cols { max-width: 1240px; margin: 0 auto; padding: 0 var(--gut); display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 36px; }
+  .logo { height: 36px; width: auto; display: block; }
+  .tag { margin-top: 16px; max-width: 30ch; }
+  h2 { font: 600 14px var(--text); letter-spacing: 0; color: var(--sky); margin-bottom: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: #fff; font-size: 17px; }
+  a { text-decoration: none; }
+  a:hover { color: var(--lime); }
+  .bar { margin: clamp(40px, 5vw, 64px) 10px 0; background: var(--ice); color: var(--ink); border-radius: var(--r); padding: 20px var(--gut); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

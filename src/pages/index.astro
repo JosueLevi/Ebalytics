@@ -1,0 +1,331 @@
+---
+import Base from '../layouts/Base.astro';
+import Dashboard from '../components/Dashboard.astro';
+import Contact from '../components/Contact.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmt = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const services = [
+  {
+    cls: 'lime', title: 'Finanzas', icon: 'f',
+    text: 'Sabe cada mes dónde gana y dónde pierde dinero tu empresa, sin esperar al contador.',
+    items: ['Flujo de caja proyectado', 'Estado de resultados por línea de negocio', 'Cuentas por cobrar y por pagar', 'Control de costos y presupuesto'],
+    tags: ['Margen', 'Liquidez', 'Días de cobranza'],
+  },
+  {
+    cls: 'royal', title: 'Comercial', icon: 'c',
+    text: 'Ventas y marketing en un mismo tablero: qué se vende, a quién y qué canal trae clientes rentables.',
+    items: ['Ventas por cliente, producto y vendedor', 'Embudo y pipeline comercial', 'Retorno de campañas de marketing', 'Metas y seguimiento del equipo'],
+    tags: ['Tasa de cierre', 'Ticket promedio', 'Costo por cliente'],
+  },
+  {
+    cls: 'sky', title: 'Operaciones', icon: 'o',
+    text: 'Procesos medidos y estandarizados para entregar más y mejor con los mismos recursos.',
+    items: ['Productividad por unidad, sede o turno', 'Tiempos de ciclo y cuellos de botella', 'Inventarios y abastecimiento', 'Procedimientos estándar documentados'],
+    tags: ['Entregas a tiempo', 'Costo por unidad', 'Rotación'],
+  },
+];
+
+const sectors = [
+  { name: 'Transporte y logística', text: 'Rentabilidad por ruta y por unidad, consumo de combustible, mantenimiento y cumplimiento de entregas.', kpis: ['Costo por km', 'Ocupación de flota', 'Entregas a tiempo'] },
+  { name: 'Comercio', text: 'Ventas por tienda, canal y producto, márgenes, inventario y cobranza a clientes mayoristas.', kpis: ['Margen por producto', 'Rotación de inventario', 'Ventas por m²'] },
+  { name: 'Servicios', text: 'Horas facturables, rentabilidad por proyecto o cliente, cartera de contratos y flujo de caja.', kpis: ['Utilización', 'Margen por proyecto', 'Cartera recurrente'] },
+];
+
+const demos = [
+  { title: 'Tablero financiero mensual', text: 'Estado de resultados, flujo de caja y cobranza en una sola vista, con comparación contra presupuesto.', tags: ['Power BI', 'SQL', 'Finanzas'], kind: 'line' },
+  { title: 'Seguimiento comercial', text: 'Ventas por vendedor y cliente, embudo de cotizaciones y avance diario frente a la meta del mes.', tags: ['Power BI', 'Comercial', 'CRM'], kind: 'funnel' },
+  { title: 'Control de flota', text: 'Rentabilidad por ruta, kilómetros recorridos y costo por unidad para una empresa de transporte.', tags: ['Power BI', 'SQL', 'Operaciones'], kind: 'bars' },
+];
+
+const steps = [
+  { n: 'P', c: '#C7F464', t: 'Planificar', d: 'Diagnóstico: revisamos tus fuentes de datos, entrevistamos a tu equipo y definimos los indicadores que importan.', o: 'Mapa de datos y plan de reportes' },
+  { n: 'H', c: '#F7F9FC', t: 'Hacer', d: 'Ordenamos los datos en SQL y construimos los tableros en Power BI, empezando por el reporte de mayor impacto.', o: 'Tableros funcionando' },
+  { n: 'V', c: '#8fb3f0', t: 'Verificar', d: 'Usamos los tableros en las reuniones de gestión y revisamos juntos qué decisiones permiten tomar.', o: 'Revisión de resultados' },
+  { n: 'A', c: '#2e5bb5', t: 'Actuar', d: 'Estandarizamos: documentamos procesos, capacitamos a tu equipo y dejamos el reporte funcionando sin depender de nosotros.', o: 'Proceso documentado y equipo capacitado' },
+];
+---
+<Base>
+  <!-- PORTADA -->
+  <section class="panel ice hero">
+    <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 0 A200 200 0 0 0 0 200 L200 200 Z" fill="#10367D" /></svg>
+    <svg class="blob b2" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0 H100 V100 Z" fill="#C7F464" /></svg>
+    <div class="wrap grid">
+      <div class="copy">
+        <h1>Tus reportes, ordenados y listos para decidir</h1>
+        <p class="lead">Ebalytics es una consultora de inteligencia de negocio para pequeñas y medianas empresas. Sistematizamos y estandarizamos tus reportes financieros, comerciales y operativos en una plataforma sencilla con <strong>Power BI</strong> y <strong>SQL</strong>.</p>
+        <p class="lead">Con un enfoque multidisciplinario y de mejora continua, te damos soluciones estratégicas con mínimos recursos.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contacto">Agenda un diagnóstico</a>
+          <a class="btn line" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="pic"><Dashboard /></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <h2>Tres áreas, una sola versión de los números</h2>
+        <p class="lead">Conectamos las fuentes que ya usas (Excel, tu sistema contable, tu ERP o CRM) en una base SQL y las convertimos en tableros que se actualizan solos.</p>
+      </div>
+      <div class="cards">
+        {services.map((s) => (
+          <article class={`svc ${s.cls}`}>
+            <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+              {s.icon === 'f' && <><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="4" /><path d="M32 10 A22 22 0 0 1 54 32 H32 Z" fill="currentColor" /></>}
+              {s.icon === 'c' && <><path d="M8 50 L24 32 L34 40 L56 14" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M44 14 H56 V26" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /></>}
+              {s.icon === 'o' && <><rect x="10" y="36" width="10" height="18" rx="3" fill="currentColor" /><rect x="27" y="24" width="10" height="30" rx="3" fill="currentColor" /><rect x="44" y="12" width="10" height="42" rx="3" fill="currentColor" /></>}
+            </svg>
+            <h3>{s.title}</h3>
+            <p class="t">{s.text}</p>
+            <ul class="list">{s.items.map((i) => <li>{i}</li>)}</ul>
+            <ul class="tags" aria-label="Indicadores">{s.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTES / DESPUÉS -->
+  <section class="panel white change">
+    <div class="wrap">
+      <div class="head">
+        <h2>Lo que cambia cuando tus reportes están estandarizados</h2>
+        <p class="lead">El objetivo no es tener más gráficos, sino que la gerencia dedique su tiempo a decidir y no a buscar o cuadrar cifras.</p>
+      </div>
+      <div class="ba">
+        <div class="before">
+          <h3>Hoy</h3>
+          <ul>
+            <li>Varios Excel con versiones distintas de la misma cifra</li>
+            <li>El cierre del mes depende de una o dos personas</li>
+            <li>Los reportes llegan tarde, cuando ya no hay margen para actuar</li>
+            <li>Cada reunión empieza discutiendo qué número es el correcto</li>
+          </ul>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#C7F464" /><path d="M20 30 H40 M32 22 L40 30 L32 38" stroke="#0a2559" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        <div class="after">
+          <h3>Con Ebalytics</h3>
+          <ul>
+            <li>Una base de datos SQL como fuente única</li>
+            <li>Tableros en Power BI que se actualizan automáticamente</li>
+            <li>Indicadores definidos y revisados en fechas fijas</li>
+            <li>Procesos documentados que tu equipo puede mantener</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORES -->
+  <section class="panel paper sectors" id="sectores">
+    <svg class="blob c1" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#10367D" /></svg>
+    <svg class="blob c2" viewBox="0 0 200 100" aria-hidden="true"><path d="M0 100 A100 100 0 0 1 200 100 Z" fill="#2e5bb5" /></svg>
+    <div class="wrap">
+      <div class="head">
+        <h2>Pensado para pymes de transporte, comercio y servicios</h2>
+        <p class="lead">Las grandes consultoras trabajan para grandes empresas. Nosotros adaptamos la inteligencia de negocio al tamaño, al presupuesto y al ritmo de una pyme.</p>
+      </div>
+      <div class="sec">
+        {sectors.map((s) => (
+          <article>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <ul class="tags">{s.kpis.map((k) => <li>{k}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EJEMPLOS -->
+  <section class="panel white demos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Ejemplos de tableros</h2>
+        <p class="lead">Así se ven algunos de los tableros que construimos. Son demostraciones con datos ficticios, para que imagines los tuyos.</p>
+      </div>
+      <div class="dm">
+        {demos.map((d) => (
+          <article>
+            <div class={`thumb ${d.kind}`} aria-hidden="true">
+              {d.kind === 'line' && <svg viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M0 130 L40 118 L80 122 L120 96 L160 100 L200 70 L240 62 L300 34 L300 160 L0 160 Z" fill="#8fb3f0" opacity=".55" /><path d="M0 130 L40 118 L80 122 L120 96 L160 100 L200 70 L240 62 L300 34" fill="none" stroke="#10367D" stroke-width="4" /><path d="M0 110 H300" stroke="#C7F464" stroke-width="3" stroke-dasharray="8 6" /></svg>}
+              {d.kind === 'funnel' && <div class="fn"><span style="width:100%">Prospectos</span><span style="width:74%">Cotizaciones</span><span style="width:48%">Negociación</span><span style="width:28%">Cierres</span></div>}
+              {d.kind === 'bars' && <div class="hb"><span style="width:92%"><b>Ruta Lima–Ica</b></span><span style="width:76%"><b>Lima–Huacho</b></span><span style="width:61%"><b>Lima–Huancayo</b></span><span style="width:40%"><b>Urbano</b></span></div>}
+            </div>
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+            <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="panel navy method" id="metodo">
+    <div class="wrap">
+      <div class="mgrid">
+        <div>
+          <h2>Cómo trabajamos: mejora continua en cada vuelta</h2>
+          <p class="lead">Usamos el ciclo PHVA (Planificar, Hacer, Verificar, Actuar). Cada vuelta deja un reporte estandarizado y un proceso más claro, que se vuelven la base para la siguiente mejora.</p>
+        </div>
+        <svg class="wheel" viewBox="-140 -140 280 280" role="img" aria-label="Ciclo Planificar, Hacer, Verificar, Actuar">
+          <circle r="134" fill="none" stroke="#C7F464" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" class="spin" />
+          <path d="M0 0 V-120 A120 120 0 0 1 120 0 Z" fill="#C7F464" />
+          <path d="M0 0 H120 A120 120 0 0 1 0 120 Z" fill="#F7F9FC" />
+          <path d="M0 0 V120 A120 120 0 0 1 -120 0 Z" fill="#8fb3f0" />
+          <path d="M0 0 H-120 A120 120 0 0 1 0 -120 Z" fill="#2e5bb5" />
+          <path d="M0 -120 V120 M-120 0 H120" stroke="#10367D" stroke-width="5" />
+          <circle r="22" fill="#10367D" stroke="#fff" stroke-width="4" />
+          <g font-family="Outfit Variable, Outfit, sans-serif" font-weight="650" font-size="19" text-anchor="middle">
+            <text x="60" y="-48" fill="#0a2559">Planificar</text>
+            <text x="58" y="66" fill="#0a2559">Hacer</text>
+            <text x="-60" y="66" fill="#0a2559">Verificar</text>
+            <text x="-58" y="-48" fill="#fff">Actuar</text>
+          </g>
+        </svg>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <span class="dot" style={`background:${s.c};color:${s.n === 'A' ? '#fff' : '#0a2559'}`}>{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <p class="out"><span>Entregable:</span> {s.o}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="panel paper blog">
+    <div class="wrap">
+      <div class="head">
+        <h2>Ideas para decidir con datos</h2>
+        <div class="hr"><p class="lead">Artículos sobre inteligencia de negocio, finanzas y mejora continua para pymes.</p><a class="btn line" href="/blog/">Ver todos los artículos</a></div>
+      </div>
+      <div class="posts">
+        {posts.map((p) => (
+          <a class="post" href={`/blog/${p.id}/`}>
+            <span class="cat">{p.data.category}</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {SITE.showTestimonials && (
+    <section class="panel white"><div class="wrap"><h2>Lo que dicen nuestros clientes</h2></div></section>
+  )}
+
+  <Contact />
+</Base>
+
+<style>
+  .hero { padding-top: clamp(130px, 12vw, 170px); }
+  .hero .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 { color: var(--deep); }
+  .hero .lead { margin-top: 20px; color: #33476f; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero .btn.line { color: var(--deep); }
+  .b1 { width: clamp(200px, 28vw, 420px); right: 0; bottom: 0; }
+  .b2 { width: clamp(60px, 7vw, 110px); right: clamp(24px, 6vw, 90px); top: clamp(100px, 10vw, 130px); }
+  .pic { position: relative; }
+
+  .services { padding: clamp(64px, 8vw, 120px) var(--gut); color: #fff; }
+  .services .lead { color: #cbd8f4; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .svc { border-radius: var(--r); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 16px; color: var(--deep); }
+  .svc.lime { background: var(--lime); }
+  .svc.royal { background: var(--royal); color: #fff; }
+  .svc.sky { background: var(--sky); }
+  .ic { width: 56px; height: 56px; }
+  .svc h3 { font-size: clamp(28px, 2.6vw, 36px); }
+  .svc .t { font-size: 17px; }
+  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .list li { padding-left: 24px; position: relative; }
+  .list li::before { content: ''; position: absolute; left: 0; top: .5em; width: 11px; height: 11px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .svc .tags { margin-top: auto; padding-top: 8px; }
+
+  .ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: center; }
+  .before, .after { border-radius: 32px; padding: clamp(26px, 3vw, 40px); height: 100%; }
+  .before { background: var(--paper); border: 1.5px dashed var(--line); }
+  .after { background: var(--navy); color: #fff; }
+  .ba h3 { margin-bottom: 16px; }
+  .ba ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 17px; }
+  .ba li { padding-left: 28px; position: relative; }
+  .before li::before { content: '×'; position: absolute; left: 2px; top: -1px; font-weight: 700; color: #b0413e; }
+  .after li::before { content: ''; position: absolute; left: 0; top: .35em; width: 14px; height: 14px; border-radius: 50%; background: var(--lime); }
+  .arrow svg { width: 60px; height: 60px; display: block; }
+
+  .sectors { padding-bottom: clamp(140px, 16vw, 220px); }
+  .c1 { width: clamp(160px, 22vw, 300px); left: 6%; bottom: clamp(-150px, -11vw, -80px); }
+  .c2 { width: clamp(160px, 22vw, 300px); left: calc(6% + clamp(150px, 21vw, 290px)); bottom: 0; }
+  .sec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .sec article { background: #fff; border-radius: 32px; padding: clamp(26px, 3vw, 36px); display: grid; gap: 14px; align-content: start; }
+  .sec p { color: var(--mute); }
+  .sec .tags { color: var(--navy); }
+
+  .dm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
+  .dm article { display: grid; gap: 12px; align-content: start; }
+  .dm p { color: var(--mute); }
+  .dm .tags { color: var(--navy); }
+  .thumb { aspect-ratio: 16 / 10; border-radius: 28px; background: var(--ice); overflow: hidden; display: grid; align-items: end; }
+  .thumb svg { width: 100%; height: 100%; display: block; }
+  .fn, .hb { padding: 22px; display: grid; gap: 8px; align-self: center; }
+  .fn span { justify-self: center; background: var(--navy); color: #fff; border-radius: 10px; padding: 6px 0; text-align: center; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .fn span:last-child { background: var(--lime); color: var(--deep); }
+  .hb span { display: block; background: var(--royal); border-radius: 8px; padding: 6px 10px; }
+  .hb span:first-child { background: var(--navy); }
+  .hb b { color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+  .mgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .mgrid .lead { margin-top: 20px; }
+  .wheel { width: 100%; height: auto; overflow: visible; }
+  .spin { transform-origin: 0 0; animation: spin 30s linear infinite; }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+  .steps { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .steps li { background: rgba(255, 255, 255, .07); border-radius: 28px; padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
+  .steps .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 18px var(--display); }
+  .steps p { color: #cbd8f4; font-size: 15px; }
+  .steps .out { color: #fff; }
+  .steps .out span { color: var(--lime); font-weight: 600; }
+
+  .hr { display: grid; gap: 20px; justify-items: start; }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .post { background: #fff; border-radius: 32px; padding: 30px; text-decoration: none; display: grid; gap: 12px; align-content: start; transition: transform .2s; }
+  .post:hover { transform: translateY(-4px); }
+  .post:hover h3 { color: var(--royal); }
+  .cat { justify-self: start; background: var(--ice); color: var(--navy); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
+  .post p { color: var(--mute); font-size: 15px; }
+  .post time { font-size: 14px; color: var(--mute); margin-top: 6px; }
+
+  @media (max-width: 1000px) {
+    .cards, .sec, .dm, .posts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .cards > :last-child, .sec > :last-child, .dm > :last-child, .posts > :last-child { grid-column: 1 / -1; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .hero .grid, .mgrid { grid-template-columns: minmax(0, 1fr); }
+    .wheel { max-width: 300px; justify-self: center; }
+    .ba { grid-template-columns: minmax(0, 1fr); }
+    .arrow { justify-self: center; transform: rotate(90deg); }
+  }
+  @media (max-width: 640px) {
+    .cards, .sec, .dm, .posts, .steps { grid-template-columns: minmax(0, 1fr); }
+    .b2 { display: none; }
+  }
+</style>
