@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebalytics consultora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a consultancy landing, confident and calm
+   IDEA the Deming wheel rolling up the slope of improvement, held by a wedge called "estándar"
+   PICTURE the PHVA wheel on a ramp, with the brand's rising bars at the summit
+   COLOUR brand navy #10367D fields, white ground, lime #C7F464 accent, off-white #F7F9FC
+   TYPE Outfit (geometric like the wordmark) + Inter
+   LAYOUT navy hero: copy left, wheel scene right; phone: copy, scene, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071737);--ink:light-dark(#0c1f45,#eaf0ff);--soft:light-dark(#F7F9FC,#0b2150);--line:light-dark(#dbe3f0,#1d3a78);--mute:light-dark(#4a5a7c,#a9b8d9);--navy:#10367D;--deep:#0a2559;--lime:#C7F464;--sky:#8fb3f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;max-width:58ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn.lime{background:var(--lime);color:#0a2559}
+.btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav .logo{height:30px;width:auto;display:block}
+nav ul{display:flex;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:500;opacity:.9;padding:10px 0;display:inline-block}
+nav ul a:hover{opacity:1;color:var(--lime)}
+nav .btn{min-height:42px;font-size:15px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-top:clamp(32px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#d6e2fb;margin-top:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.areas li{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6eeff}
+.scene{width:100%;aspect-ratio:800/420;display:block}
+.scene svg{width:100%;height:100%;display:block}
+.spin{transform-origin:396.5px 198.3px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+/* services */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:44px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.svc p{color:var(--mute)}
+.svc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.svc li{padding-left:22px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;background:var(--lime);clip-path:polygon(0 0,100% 0,100% 100%);border-radius:2px}
+.svc .kpi{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.svc .kpi b{color:var(--ink);font-weight:600}
+/* method */
+.method{background:var(--deep);color:#fff}
+.method .lead{color:#c5d4f3}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:2px solid rgba(255,255,255,.2)}
+.step{padding:26px 22px 8px 0;position:relative}
+.step+.step{padding-left:22px;border-left:1px solid rgba(255,255,255,.14)}
+.step .tag{display:inline-flex;align-items:center;gap:10px;font:700 15px Outfit,sans-serif;margin-bottom:14px}
+.step .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px Outfit,sans-serif;color:#0a2559}
+.step p{color:#d0dcf5;font-size:15px}
+.step .out{margin-top:14px;font-size:14px;color:#fff}
+.step .out span{color:var(--lime);font-weight:600}
+.loop{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:20px 24px;border-radius:18px;background:rgba(255,255,255,.06)}
+.loop p{color:#d6e2fb;flex:1 1 320px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about .lead{margin-top:18px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.val{border-top:3px solid var(--navy);padding-top:16px}
+:root[data-theme=dark] .val{border-color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .val{border-color:var(--lime)}}
+.val p{color:var(--mute);margin-top:8px;font-size:15px}
+.for{margin-top:28px;display:grid;gap:10px}
+.for div{display:flex;gap:12px;align-items:baseline}
+.for div::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--navy);transform:translateY(-2px)}
+:root[data-theme=dark] .for div::before{background:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .for div::before{background:var(--lime)}}
+/* faq */
+.faq{background:var(--soft)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font:600 18px Outfit,Inter,sans-serif;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:18px;max-width:62ch}
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact .lead{color:#d6e2fb;margin-top:18px}
+.info{margin-top:30px;display:grid;gap:14px}
+.info div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.16)}
+.info dt,.info span{color:#a9bde6;font-size:14px}
+.note{font-size:13px;color:#a9bde6;margin-top:12px}
+form{background:#fff;color:#0c1f45;border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+:root[data-theme=dark] form{background:#0b2150;color:#eaf0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) form{background:#0b2150;color:#eaf0ff}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{background:var(--navy);color:#fff;width:100%}
+:root[data-theme=dark] form .btn{background:var(--lime);color:#0a2559}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) form .btn{background:var(--lime);color:#0a2559}}
+.ok{grid-column:1/-1;border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--lime) 35%,transparent);font-size:15px}
+.ok[hidden]{display:none}
+footer{background:#071a40;color:#c5d4f3;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+footer .logo{height:28px;width:auto}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--lime)}
+@media (max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+@media (max-width:860px){.hero .wrap,.about .wrap,.contact .wrap,.faq .wrap,.head{grid-template-columns:minmax(0,1fr)}.scene{max-width:640px;margin:0 auto}}
+@media (max-width:720px){nav ul{order:3;width:100%;margin:0;gap:0 18px;font-size:15px}nav .cta-nav{margin-left:auto}}
+@media (max-width:600px){.grid4,.steps,.vals{grid-template-columns:minmax(0,1fr)}.step,.step+.step{padding-left:0;border-left:0}.step+.step{border-top:1px solid rgba(255,255,255,.14)}form{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:1/1}.info div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wm" viewBox="0 0 1325 364">
+      <g transform="translate(40, 268)">
+        <path d="M 162.81 -66 A 83 83 0 1 0 147.29 -30.05 L 110.55 -57.73 A 37 37 0 0 1 46.75 -66 Z M 47.64 -96 A 37 37 0 0 1 114.36 -96 Z M 176 -228 L 222 -228 L 222 -154.3 A 83 83 0 1 1 222 -5.7 L 222 0 L 176 0 Z M 239 -76 H 249 A 3 3 0 0 1 252 -73 V -49 A 3 3 0 0 1 249 -46 H 239 A 3 3 0 0 1 236 -49 V -73 A 3 3 0 0 1 239 -76 Z M 261 -98 H 271 A 3 3 0 0 1 274 -95 V -49 A 3 3 0 0 1 271 -46 H 261 A 3 3 0 0 1 258 -49 V -95 A 3 3 0 0 1 261 -98 Z M 283 -120 H 293 A 3 3 0 0 1 296 -117 V -49 A 3 3 0 0 1 293 -46 H 283 A 3 3 0 0 1 280 -49 V -117 A 3 3 0 0 1 283 -120 Z M 520 -160 L 520 0 L 474 0 L 474 -5.7 A 83 83 0 1 1 474 -154.3 L 474 -160 Z M 472 -80 A 38 38 0 1 0 396 -80 A 38 38 0 1 0 472 -80 Z M 538 -228 H 584 V 0 H 538 Z M 594 -160 L 643 -160 L 673 -87.04 L 703 -160 L 752 -160 L 664 54 L 615 54 L 648.5 -27.46 Z M 784 -218 H 830 V -160 H 876 V -118 H 758 V -160 H 784 Z M 784 -76 L 830 -117 V -58 A 16 16 0 0 0 846 -42 H 876 V 0 H 836 A 52 52 0 0 1 784 -52 Z M 892 -160 H 938 V 0 H 892 Z M 1099.58 -133.35 A 83 83 0 1 0 1099.58 -26.65 L 1064.34 -56.22 A 37 37 0 1 1 1064.34 -103.78 Z M 1236 -114 C 1231 -147, 1208 -164, 1175 -164 C 1135 -164, 1115 -143, 1115 -113 C 1115 -80, 1138 -68, 1172 -61 C 1194 -56, 1202 -52, 1202 -44 C 1202 -34, 1193 -29, 1177 -29 C 1160 -29, 1151 -36, 1149 -49 L 1111 -44 C 1115 -12, 1141 4, 1179 4 C 1222 4, 1245 -17, 1245 -48 C 1245 -81, 1222 -94, 1186 -101 C 1165 -105, 1156 -109, 1156 -117 C 1156 -126, 1164 -131, 1177 -131 C 1191 -131, 1198 -125, 1200 -113 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+        <path d="M 888 -218 L 938 -218 L 938 -174 Z" fill="#C7F464"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Ebalytics, inicio"><svg class="logo" viewBox="0 0 1325 364" role="img" aria-label="ebalytics"><use href="#wm"/></svg></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="btn lime cta-nav" href="#contacto">Agenda un diagnóstico</a>
+  </div>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Mejora continua para que tu empresa crezca con datos</h1>
+      <p class="lead">En Ebalytics medimos cómo funcionan hoy tus áreas de marketing, finanzas, operaciones y ventas, y te acompañamos a mejorarlas paso a paso, con indicadores claros y cambios que se sostienen en el tiempo.</p>
+      <div class="cta">
+        <a class="btn lime" href="#contacto">Agenda un diagnóstico</a>
+        <a class="btn ghost" href="#metodo">Conoce el método</a>
+      </div>
+      <ul class="areas" aria-label="Áreas">
+        <li>Marketing</li><li>Finanzas</li><li>Operaciones</li><li>Ventas</li>
+      </ul>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rueda del ciclo Planificar, Hacer, Verificar, Actuar subiendo por la pendiente de la mejora, sostenida por una cuña llamada estándar">
+        <defs>
+          <linearGradient id="ramp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5bb8"/><stop offset="1" stop-color="#173f8c"/></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10367D"/><stop offset="1" stop-color="#14408f"/></linearGradient>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" opacity=".12"/></pattern>
+        </defs>
+        <rect width="800" height="420" fill="url(#sky)"/>
+        <rect width="800" height="420" fill="url(#dots)"/>
+        <!-- growth bars at the summit -->
+        <g transform="translate(620 256)">
+          <rect x="0" y="-46" width="30" height="46" rx="7" fill="#F7F9FC" opacity=".9"/>
+          <rect x="44" y="-82" width="30" height="82" rx="7" fill="#F7F9FC" opacity=".9"/>
+          <rect x="88" y="-122" width="30" height="122" rx="7" fill="#F7F9FC"/>
+          <path d="M118 -150 L118 -130 L98 -150 Z" fill="#C7F464"/>
+        </g>
+        <!-- ramp -->
+        <path d="M0 400 L800 240 L800 420 L0 420 Z" fill="url(#ramp)"/>
+        <path d="M0 400 L800 240" stroke="#C7F464" stroke-width="4"/>
+        <text x="560" y="336" fill="#d6e2fb" font-family="Outfit,sans-serif" font-size="20" font-weight="600" transform="rotate(-11.3 560 336)">Mejora continua</text>
+        <!-- shadow of wheel -->
+        <ellipse cx="430" cy="318" rx="70" ry="9" fill="#071a40" opacity=".35" transform="rotate(-11.3 430 318)"/>
+        <!-- wedge: estándar -->
+        <path d="M232 354 L338 332 L304 280 Z" fill="#C7F464"/>
+        <path d="M304 280 L338 332 L322 335 Z" fill="#9cc93f"/>
+        <text x="200" y="398" fill="#ffffff" font-family="Outfit,sans-serif" font-size="20" font-weight="700" transform="rotate(-11.3 200 398)">Estándar</text>
+        <!-- wheel -->
+        <g transform="translate(396.5 198.3)">
+          <circle r="128" fill="#071a40" opacity=".25" transform="translate(6 8)"/>
+          <path d="M0 0 V-120 A120 120 0 0 1 120 0 Z" fill="#C7F464"/>
+          <path d="M0 0 H120 A120 120 0 0 1 0 120 Z" fill="#F7F9FC"/>
+          <path d="M0 0 V120 A120 120 0 0 1 -120 0 Z" fill="#8fb3f0"/>
+          <path d="M0 0 H-120 A120 120 0 0 1 0 -120 Z" fill="#2e5bb5"/>
+          <circle r="120" fill="none" stroke="#ffffff" stroke-width="5"/>
+          <path d="M0 -120 V120 M-120 0 H120" stroke="#10367D" stroke-width="4"/>
+          <circle r="22" fill="#10367D" stroke="#fff" stroke-width="4"/>
+          <g font-family="Outfit,sans-serif" font-weight="700" font-size="19" text-anchor="middle">
+            <text x="60" y="-48" fill="#0a2559">Planificar</text>
+            <text x="58" y="66" fill="#0a2559">Hacer</text>
+            <text x="-60" y="66" fill="#0a2559">Verificar</text>
+            <text x="-58" y="-48" fill="#ffffff">Actuar</text>
+          </g>
+        </g>
+        <!-- rotating direction ring -->
+        <g class="spin">
+          <circle cx="396.5" cy="198.3" r="140" fill="none" stroke="#C7F464" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <path d="M498 92 l16 -6 l-4 16" fill="none" stroke="#C7F464" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cuatro áreas, un mismo ciclo de mejora</h2>
+      <p class="lead">Trabajamos un área a la vez o varias en conjunto. En todas aplicamos lo mismo: medir, encontrar dónde se pierde valor, mejorar y dejar el cambio instalado en tu equipo.</p>
+    </div>
+    <div class="grid4" id="svcs"></div>
+  </div>
+</section>
+
+<section class="band method" id="metodo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Nuestro método: el ciclo PHVA</h2>
+      <p class="lead">Planificar, Hacer, Verificar y Actuar. Es el ciclo clásico de la mejora continua: cada vuelta deja un estándar nuevo que evita retroceder y sirve de punto de partida para la siguiente.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="loop">
+      <p>Al terminar una vuelta, el resultado se vuelve el nuevo estándar y empezamos la siguiente sobre una base más alta. Así la mejora no depende de un proyecto aislado, sino que se vuelve un hábito de la empresa.</p>
+      <a class="btn lime" href="#contacto">Empezar por el diagnóstico</a>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="nosotros">
+  <div class="wrap">
+    <div>
+      <h2>Consultoría que mide, mejora y se queda contigo</h2>
+      <p class="lead">Ebalytics es una consultora de mejora continua con sede en Lima. Unimos análisis de datos y gestión de procesos para que las decisiones de tu empresa se basen en números, no en suposiciones.</p>
+      <div class="for">
+        <div>Empresas en crecimiento que sienten que el desorden frena sus resultados.</div>
+        <div>Equipos que tienen datos, pero no los usan para decidir.</div>
+        <div>Gerencias que buscan procesos claros antes de escalar.</div>
+      </div>
+    </div>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="band faq" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Conversemos sobre tu próxima mejora</h2>
+      <p class="lead">Cuéntanos qué área te preocupa hoy. Te respondemos para agendar una reunión de diagnóstico sin costo y revisar por dónde conviene empezar.</p>
+      <dl class="info">
+        <div><dt>Correo</dt><dd style="margin:0">contacto@ebalytics.com</dd></div>
+        <div><dt>WhatsApp</dt><dd style="margin:0">+51 999 000 000</dd></div>
+        <div><dt>Ubicación</dt><dd style="margin:0">Lima, Perú</dd></div>
+      </dl>
+      <p class="note">Correo y teléfono de muestra, por confirmar.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+      <label>Empresa<input id="f-empresa" name="empresa" autocomplete="organization"></label>
+      <label>Correo<input id="f-correo" name="correo" type="email" autocomplete="email" required></label>
+      <label>Área de interés
+        <select id="f-area" name="area">
+          <option>Marketing</option><option>Finanzas</option><option>Operaciones</option><option>Ventas</option><option>Varias áreas</option>
+        </select>
+      </label>
+      <label class="full">¿Qué te gustaría mejorar?<textarea id="f-msg" name="mensaje" placeholder="Por ejemplo: no sabemos qué campañas traen clientes rentables"></textarea></label>
+      <button class="btn full" type="submit">Solicitar diagnóstico</button>
+      <p class="ok" id="ok" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 1325 364" role="img" aria-label="ebalytics"><use href="#wm"/></svg>
+    <nav aria-label="Pie de página">
+      <a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    </nav>
+    <span>© 2026 Ebalytics · Mejora continua · Lima, Perú</span>
+  </div>
+</footer>
+
+<script>
+{
+  const icons = {
+    m: '<path d="M6 20 L14 12 L19 17 L28 8" stroke="#C7F464" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8 H28 V14" stroke="#C7F464" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    f: '<circle cx="17" cy="17" r="10" stroke="#fff" stroke-width="3" fill="none"/><path d="M17 7 A10 10 0 0 1 27 17 H17 Z" fill="#C7F464"/>',
+    o: '<circle cx="17" cy="17" r="5" fill="#C7F464"/><circle cx="17" cy="17" r="10" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="5 3.4"/>',
+    v: '<rect x="7" y="18" width="5" height="9" rx="1.5" fill="#fff"/><rect x="15" y="13" width="5" height="14" rx="1.5" fill="#fff"/><rect x="23" y="7" width="5" height="20" rx="1.5" fill="#C7F464"/>'
+  };
+  const svcs = [
+    {i:'m',t:'Marketing',d:'Que cada sol invertido en marketing se pueda medir y justificar.',l:['Diagnóstico del embudo y de los canales','Costo de adquisición y retorno por campaña','Pruebas A/B de mensajes y ofertas','Tablero de indicadores de marketing'],k:'Costo por cliente, conversión, retorno'},
+    {i:'f',t:'Finanzas',d:'Claridad sobre dónde gana y dónde pierde dinero tu empresa.',l:['Flujo de caja y presupuesto mensual','Rentabilidad por producto y por cliente','Control de costos y gastos','Reporte de gestión para la gerencia'],k:'Margen, liquidez, costo por unidad'},
+    {i:'o',t:'Operaciones',d:'Procesos más simples, rápidos y con menos errores.',l:['Mapeo de procesos y cuellos de botella','Eliminación de desperdicios con Lean','Procedimientos estándar documentados','Indicadores de productividad'],k:'Tiempo de ciclo, errores, productividad'},
+    {i:'v',t:'Ventas',d:'Un proceso comercial ordenado que se pueda predecir y escalar.',l:['Diseño del proceso comercial y del pipeline','Pronóstico de ventas','Implementación y uso del CRM','Metas y seguimiento por vendedor'],k:'Tasa de cierre, ticket promedio, ciclo de venta'}
+  ];
+  document.getElementById('svcs').innerHTML = svcs.map(s => `
+    <article class="svc">
+      <div class="ic"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">${icons[s.i]}</svg></div>
+      <h3>${s.t}</h3>
+      <p>${s.d}</p>
+      <ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul>
+      <p class="kpi"><b>Medimos:</b> ${s.k}</p>
+    </article>`).join('');
+
+  const steps = [
+    {c:'#C7F464',n:'P',t:'Planificar',d:'Diagnóstico del área: levantamos datos, entrevistamos al equipo y definimos los indicadores y la meta de mejora.',o:'Diagnóstico y plan de mejora'},
+    {c:'#F7F9FC',n:'H',t:'Hacer',d:'Implementamos los cambios junto a tu equipo, empezando por las acciones de mayor impacto y menor esfuerzo.',o:'Cambios en marcha'},
+    {c:'#8fb3f0',n:'V',t:'Verificar',d:'Comparamos los resultados con la línea base en un tablero de indicadores y revisamos qué funcionó y qué no.',o:'Tablero y revisión de resultados'},
+    {c:'#2e5bb5',n:'A',t:'Actuar',d:'Lo que funcionó se vuelve estándar: procedimientos, capacitación y responsables. Lo que no, se ajusta en la siguiente vuelta.',o:'Nuevo estándar documentado'}
+  ];
+  document.getElementById('steps').innerHTML = steps.map(s => `
+    <div class="step">
+      <div class="tag"><span class="dot" style="background:${s.c};${s.n==='A'?'color:#fff':''}">${s.n}</span>${s.t}</div>
+      <p>${s.d}</p>
+      <p class="out"><span>Entregable:</span> ${s.o}</p>
+    </div>`).join('');
+
+  const vals = [
+    {t:'Decisiones con datos',d:'Todo cambio parte de una medición y se evalúa con un indicador acordado.'},
+    {t:'Pasos pequeños y constantes',d:'Preferimos mejoras que tu equipo pueda sostener a grandes proyectos que se abandonan.'},
+    {t:'Acompañamiento cercano',d:'Trabajamos dentro de tu operación, junto a las personas que hacen el trabajo.'},
+    {t:'Capacidad instalada',d:'Dejamos procesos, tableros y hábitos para que la mejora siga sin depender de nosotros.'}
+  ];
+  document.getElementById('vals').innerHTML = vals.map(v => `<div class="val"><h3>${v.t}</h3><p>${v.d}</p></div>`).join('');
+
+  const faq = [
+    {q:'¿Por dónde empezamos?',a:'Con una reunión de diagnóstico sin costo. Revisamos la situación de tu empresa y te proponemos el área donde una mejora tendría más impacto.'},
+    {q:'¿Necesito tener mis datos ordenados?',a:'No. Ordenar la información y definir qué medir es parte del trabajo. Partimos de lo que ya tienes: hojas de cálculo, tu sistema contable o tu CRM.'},
+    {q:'¿Trabajan con varias áreas a la vez?',a:'Sí. Podemos empezar por un área y sumar otras, o trabajar en paralelo cuando los problemas están conectados, por ejemplo marketing y ventas.'},
+    {q:'¿Cómo sé que la consultoría está funcionando?',a:'Desde el inicio acordamos indicadores y una línea base. En cada ciclo revisamos juntos el avance en un tablero.'}
+  ];
+  document.getElementById('faq').innerHTML = faq.map((f,i) => `<details${i===0?' open':''}><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
+
+  const form = document.getElementById('form');
+  const ok = document.getElementById('ok');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = document.getElementById('f-nombre').value.trim();
+    const correo = document.getElementById('f-correo').value.trim();
+    if (!nombre || !/^\S+@\S+\.\S+$/.test(correo)) {
+      ok.textContent = 'Completa tu nombre y un correo válido para continuar.';
+      ok.hidden = false;
+      return;
+    }
+    ok.textContent = `Gracias, ${nombre}. Esta es una vista previa: el formulario todavía no envía mensajes.`;
+    ok.hidden = false;
+  });
+}
+</script>
+</body>
+</html>

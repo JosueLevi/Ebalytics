@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="ebalytics isotipo">
+  <title>ebalytics isotipo</title>
+  <rect x="0" y="0" width="1000" height="1000" rx="180" ry="180" fill="#10367D"/>
+  <g transform="translate(160.00, 726.67) scale(1.98830)">
+    <path d="M 162.81 -66 A 83 83 0 1 0 147.29 -30.05 L 110.55 -57.73 A 37 37 0 0 1 46.75 -66 Z M 47.64 -96 A 37 37 0 0 1 114.36 -96 Z M 176 -228 L 222 -228 L 222 -154.3 A 83 83 0 1 1 222 -5.7 L 222 0 L 176 0 Z M 239 -76 H 249 A 3 3 0 0 1 252 -73 V -49 A 3 3 0 0 1 249 -46 H 239 A 3 3 0 0 1 236 -49 V -73 A 3 3 0 0 1 239 -76 Z M 261 -98 H 271 A 3 3 0 0 1 274 -95 V -49 A 3 3 0 0 1 271 -46 H 261 A 3 3 0 0 1 258 -49 V -95 A 3 3 0 0 1 261 -98 Z M 283 -120 H 293 A 3 3 0 0 1 296 -117 V -49 A 3 3 0 0 1 293 -46 H 283 A 3 3 0 0 1 280 -49 V -117 A 3 3 0 0 1 283 -120 Z" fill="#F7F9FC" fill-rule="evenodd"/>
+    <path d="M 284 -228 L 338 -228 L 338 -174 Z" fill="#C7F464"/>
+  </g>
+</svg>
