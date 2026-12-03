@@ -66,12 +66,11 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
     <div class="intro panelish">
       <div class="in">
         <h1>Ebalytics: tus reportes, listos para decidir</h1>
-        <p>Ebalytics es una consultora de inteligencia de negocio para pequeñas y medianas empresas. Sistematizamos y estandarizamos tus reportes <a href="#servicios">financieros</a>, <a href="#servicios">comerciales</a> y <a href="#servicios">operativos</a> en una plataforma sencilla con Power BI y SQL.</p>
-        <p>Trabajamos con empresas de transporte, comercio y servicios que quieren dejar de perseguir cifras en hojas de cálculo y empezar a decidir con datos.</p>
-        <p>Nuestro enfoque multidisciplinario y de mejora continua te da <strong>soluciones estratégicas con mínimos recursos: medimos, ordenamos y seguimos mejorando.</strong></p>
+        <p class="sub">Ordenamos y estandarizamos los reportes financieros, comerciales y operativos de tu pyme en Power BI y SQL, para que decidas con datos y no con suposiciones.</p>
+        <ul class="tags sectors-tags" aria-label="Sectores"><li>Transporte</li><li>Comercio</li><li>Servicios</li></ul>
         <div class="cta">
-          <a class="btn line" href="#ejemplos">Ver ejemplos de tableros</a>
           <a class="btn royal" href="#contacto">Agenda un diagnóstico</a>
+          <a class="btn line" href="#ejemplos">Ver ejemplos de tableros</a>
         </div>
       </div>
       <svg class="corner" viewBox="0 0 300 300" aria-hidden="true"><path d="M300 0 V300 H0 A300 300 0 0 1 300 0 Z" fill="#071a40" /></svg>
@@ -289,9 +288,10 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .intro { position: relative; z-index: 1; background: var(--ice); border-radius: var(--r); overflow: hidden; display: flex; align-items: center; padding: clamp(120px, 12vw, 150px) clamp(28px, 6vw, 110px) clamp(64px, 7vw, 110px); }
   .intro .in { max-width: 720px; display: grid; gap: 16px; }
   .intro h1 { color: var(--deep); margin-bottom: 14px; font-size: clamp(44px, 6vw, 84px); font-weight: 700; }
-  .intro p { font-size: clamp(16px, 1.2vw, 18px); color: #22365f; }
+  .intro .sub { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #22365f; max-width: 34em; }
+  .sectors-tags { color: var(--navy); margin-top: 4px; }
   .intro a:not(.btn) { color: var(--royal); }
-  .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 18px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
   .btn.royal { background: var(--royal); color: #fff; }
   .btn.royal:hover { background: var(--navy); }
   .intro .btn.line { color: var(--deep); }
