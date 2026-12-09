@@ -52,7 +52,7 @@ const faq = [
   { q: '¿Trabajan con empresas fuera de Lima?', a: 'Sí. Gran parte del trabajo se puede hacer de forma remota, con reuniones virtuales y visitas cuando hacen falta.' },
 ];
 ---
-<Base>
+<Base heroNav>
   <!-- PORTADA -->
   <section class="hero">
     <picture class="bg">
@@ -240,7 +240,7 @@ const faq = [
 
 <style>
   /* portada */
-  .hero { position: relative; isolation: isolate; background: #25242e; color: #fff; aspect-ratio: 2000 / 857; max-height: 820px; width: 100%; display: grid; align-items: center; padding: clamp(56px, 7vw, 110px) var(--gut); overflow: hidden; }
+  .hero { position: relative; isolation: isolate; background: #25242e; color: #fff; aspect-ratio: 2000 / 857; max-height: 820px; width: 100%; display: grid; align-items: center; padding: calc(66px + clamp(40px, 5vw, 80px)) var(--gut) clamp(56px, 7vw, 110px); overflow: hidden; }
   .hero .bg { position: absolute; inset: 0; z-index: -1; }
   .hero .bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
   .hero .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 14, 32, .78) 0%, rgba(14, 14, 32, .45) 38%, rgba(14, 14, 32, 0) 58%); }
