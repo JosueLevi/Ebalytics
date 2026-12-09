@@ -85,6 +85,7 @@ const faq = [
           <p class="lead">Elige el área y mira qué reportes construimos para ti.</p>
         </div>
       </div>
+      <div class="track"><div class="pin">
       <div class="tabs" role="tablist" aria-label="Áreas">
         {areas.map((a, i) => (
           <button type="button" role="tab" id={`tab-${a.id}`} aria-controls={`pane-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{a.tab}</button>
@@ -112,6 +113,7 @@ const faq = [
           </div>
         ))}
       </div>
+      </div></div>
     </div>
   </section>
 
@@ -222,9 +224,42 @@ const faq = [
       if (pane) pane.hidden = !on;
     });
   };
+  // Al desplazarse, la tarjeta queda fija y pasa de Finanzas a Comercial y a Operaciones
+  const track = document.querySelector<HTMLElement>('.services .track');
+  const pin = document.querySelector<HTMLElement>('.services .pin');
+  const TOP = 96;
+  let pinned = false;
+  let step = 0;
+  const layout = () => {
+    if (!track || !pin) return;
+    track.style.height = '';
+    pinned = window.innerWidth > 860 && pin.offsetHeight + TOP + 24 <= window.innerHeight;
+    track.classList.toggle('pinned', pinned);
+    if (!pinned) return;
+    step = Math.round(window.innerHeight * 0.55);
+    track.style.height = `${pin.offsetHeight + step * (tabs.length - 1)}px`;
+    onScroll();
+  };
+  const onScroll = () => {
+    if (!pinned || !track) return;
+    const y = -track.getBoundingClientRect().top + TOP;
+    const i = Math.max(0, Math.min(tabs.length - 1, Math.floor((y + step * 0.5) / step)));
+    if (tabs[i].getAttribute('aria-selected') !== 'true') select(tabs[i]);
+  };
+  const goTo = (i: number) => {
+    if (!pinned || !track) return false;
+    const top = track.getBoundingClientRect().top + window.scrollY - TOP + i * step + 2;
+    window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return true;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  layout();
+
   tabs.forEach((t, i) => {
     t.tabIndex = i === 0 ? 0 : -1;
-    t.addEventListener('click', () => select(t));
+    t.addEventListener('click', () => { select(t); goTo(i); });
     t.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
@@ -282,6 +317,7 @@ const faq = [
   .kpi { color: var(--mute); font-size: 15px; }
   .kpi .mono { color: var(--navy); margin-right: 8px; }
   .pimg svg { width: 100%; height: auto; display: block; }
+  .track.pinned .pin { position: sticky; top: 96px; }
   .tabs { display: flex; width: fit-content; margin: 0 auto 26px; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px -16px rgba(16, 54, 125, .35); }
   .tabs button { font: 500 16px var(--text); min-height: 46px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: var(--navy); transition: background .2s, color .2s; }
   .tabs button:hover { background: var(--mist); }
