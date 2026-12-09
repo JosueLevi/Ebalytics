@@ -86,18 +86,12 @@ const faq = [
         </div>
       </div>
       <div class="track"><div class="pin">
-      <div class="tabs" role="tablist" aria-label="Áreas">
-        {areas.map((a, i) => (
-          <button type="button" role="tab" id={`tab-${a.id}`} aria-controls={`pane-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{a.tab}</button>
-        ))}
-      </div>
       <div class="tabcard card reveal">
         {areas.map((a, i) => (
           <div class="pane" id={`pane-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} hidden={i !== 0}>
             <div class="ptext">
               <p class="big">{a.text}</p>
               <ul class="checks">{a.items.map((it) => <li>{it}</li>)}</ul>
-              <a class="btn primary" href="#contacto">Quiero este reporte <Arrow /></a>
             </div>
             <div class="pimg">
               {a.id === 'finanzas' && (
@@ -111,6 +105,11 @@ const faq = [
               )}
             </div>
           </div>
+        ))}
+      </div>
+      <div class="tabs" role="tablist" aria-label="Áreas">
+        {areas.map((a, i) => (
+          <button type="button" role="tab" id={`tab-${a.id}`} aria-controls={`pane-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{a.tab}</button>
         ))}
       </div>
       </div></div>
@@ -346,8 +345,8 @@ const faq = [
   @keyframes flip-in-fwd { from { transform: rotateX(90deg) scale(.94); filter: brightness(.82); } }
   @keyframes flip-in-back { from { transform: rotateX(-90deg) scale(.94); filter: brightness(.82); } }
   .ptext { display: grid; gap: 22px; justify-items: start; }
-  .big { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; font-weight: 300; color: var(--navy); }
-  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .big { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.4; font-weight: 300; color: var(--navy); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15.5px; }
   .checks li { padding-left: 26px; position: relative; }
   .checks li { padding-left: 30px; }
   .checks li::before { content: ''; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4 6.8 11 12 5.4' fill='none' stroke='%23C7F464' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
@@ -355,7 +354,7 @@ const faq = [
   .kpi .mono { color: var(--navy); margin-right: 8px; }
   .pimg svg { width: 100%; height: auto; display: block; }
   .track.pinned .pin { position: sticky; top: 96px; }
-  .tabs { display: flex; width: fit-content; margin: 0 auto 26px; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px -16px rgba(16, 54, 125, .35); }
+  .tabs { display: flex; width: fit-content; margin: 26px auto 0; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px -16px rgba(16, 54, 125, .35); }
   .tabs button { font: 500 16px var(--text); min-height: 46px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: var(--navy); transition: background .2s, color .2s; }
   .tabs button:hover { background: var(--mist); }
   .tabs button[aria-selected='true'] { background: var(--navy); color: #fff; }
@@ -419,7 +418,7 @@ const faq = [
     .fcard, .feat.rev .fcard { grid-column: 1; grid-row: 2; margin: -60px 16px 0; }
   }
   @media (max-width: 600px) {
-    .services .tabs { width: 100%; box-sizing: border-box; margin-bottom: 18px; }
+    .services .tabs { width: 100%; box-sizing: border-box; margin-top: 18px; }
     .services .tabs button { flex: 1 1 0; min-width: 0; padding: 0 6px; font-size: 15px; min-height: 42px; }
     .checks, .steps, .posts { grid-template-columns: minmax(0, 1fr); }
     .posts > :last-child { display: grid; }
