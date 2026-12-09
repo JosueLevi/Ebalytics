@@ -1,0 +1,95 @@
+---
+import { SITE } from '../config';
+import Arrow from './Arrow.astro';
+---
+<section class="closing" id="contacto">
+  <div class="wrap">
+    <div class="intro">
+      <h2>¿Listo para ordenar <b>tus reportes</b>?</h2>
+      <p>Cuéntanos qué información te cuesta conseguir hoy. Agendamos una reunión de diagnóstico para revisar tus datos y proponerte por dónde empezar.</p>
+    </div>
+    <div class="two">
+      <form class="box card" id="contact-form" data-endpoint={SITE.formEndpoint} novalidate>
+        <h3>Agenda un diagnóstico</h3>
+        <div class="row">
+          <label>Nombre<input id="c-nombre" name="nombre" autocomplete="name" required /></label>
+          <label>Empresa<input id="c-empresa" name="empresa" autocomplete="organization" /></label>
+        </div>
+        <div class="row">
+          <label>Correo<input id="c-correo" name="correo" type="email" autocomplete="email" required /></label>
+          <label>Sector
+            <select id="c-sector" name="sector">
+              <option>Transporte y logística</option><option>Comercio</option><option>Servicios</option><option>Otro</option>
+            </select>
+          </label>
+        </div>
+        <label>¿Qué reporte te gustaría tener?<textarea id="c-msg" name="mensaje" placeholder="Por ejemplo: quiero ver la rentabilidad de cada ruta cada semana"></textarea></label>
+        <button class="btn lime" type="submit">Solicitar diagnóstico <Arrow /></button>
+        <p class="msg" role="status" hidden></p>
+      </form>
+      <form class="box card news" id="news-form" data-endpoint={SITE.newsletterEndpoint} novalidate>
+        <h3>Recibe nuestros artículos</h3>
+        <p class="sub">Un correo al mes con ideas prácticas de inteligencia de negocio para pymes.</p>
+        <div class="inline">
+          <label class="sr" for="n-correo">Correo electrónico</label>
+          <input id="n-correo" name="correo" type="email" placeholder="Tu correo electrónico" autocomplete="email" required />
+          <button class="go" type="submit" aria-label="Suscribirme"><Arrow /></button>
+        </div>
+        <p class="msg" role="status" hidden></p>
+        <svg class="deco" viewBox="0 0 200 120" aria-hidden="true"><rect x="20" y="70" width="34" height="50" rx="8" /><rect x="70" y="44" width="34" height="76" rx="8" /><rect x="120" y="14" width="34" height="106" rx="8" /><path d="M126 0 H160 V34 Z" class="tri" /></svg>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const wire = (id: string, ok: string) => {
+    const form = document.getElementById(id) as HTMLFormElement | null;
+    if (!form) return;
+    const msg = form.querySelector('.msg') as HTMLElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (form.querySelector('input[type=email]') as HTMLInputElement).value.trim();
+      const name = form.querySelector<HTMLInputElement>('input[name=nombre]');
+      msg.hidden = false;
+      if (!/^\S+@\S+\.\S+$/.test(email) || (name && !name.value.trim())) {
+        msg.textContent = name ? 'Revisa que tu nombre y tu correo estén completos.' : 'Escribe un correo válido.';
+        return;
+      }
+      if (!form.dataset.endpoint) { msg.textContent = 'Vista previa: este formulario todavía no está conectado.'; return; }
+      try {
+        const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        if (!r.ok) throw new Error();
+        form.reset();
+        msg.textContent = ok;
+      } catch { msg.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos.'; }
+    });
+  };
+  wire('contact-form', 'Gracias. Te escribiremos pronto para agendar el diagnóstico.');
+  wire('news-form', 'Listo, ya estás suscrito.');
+</script>
+
+<style>
+  .closing { background: linear-gradient(160deg, var(--royal) 0%, var(--navy) 55%, var(--night) 100%); color: #fff; padding: clamp(64px, 8vw, 110px) var(--gut) clamp(40px, 5vw, 64px); }
+  .intro { display: grid; gap: 14px; max-width: 720px; margin-bottom: clamp(32px, 4vw, 48px); }
+  .intro h2 b { color: var(--lime); }
+  .intro p { color: #cdd9f3; font-size: 18px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .box { padding: clamp(24px, 3vw, 36px); color: var(--ink); display: grid; gap: 14px; align-content: start; position: relative; overflow: hidden; }
+  .box h3 { color: var(--navy); font-weight: 500; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .box .btn { justify-self: start; }
+  .msg { font-size: 15px; background: color-mix(in srgb, var(--lime) 40%, #fff); color: var(--night); border-radius: 14px; padding: 10px 14px; }
+  .msg[hidden] { display: none; }
+  .news { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); box-shadow: none; color: #fff; }
+  .news h3 { color: #fff; }
+  .news .sub { color: #cdd9f3; }
+  .inline { position: relative; }
+  .inline input { padding-right: 60px; background: #fff; border: 0; }
+  .go { position: absolute; right: 5px; top: 5px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--lime); color: var(--night); display: grid; place-items: center; cursor: pointer; }
+  .go :global(.ar) { width: 16px; height: 16px; }
+  .deco { width: 170px; margin-top: auto; justify-self: end; fill: rgba(255, 255, 255, .16); }
+  .deco .tri { fill: var(--lime); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .row { grid-template-columns: minmax(0, 1fr); } }
+</style>

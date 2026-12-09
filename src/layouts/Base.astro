@@ -42,7 +42,7 @@ const org = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Blog de Ebalytics" href="/rss.xml" />
-    <meta name="theme-color" content="#071a40" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -56,7 +56,7 @@ const org = {
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <Nav solid={!heroNav} />
+    <Nav />
     <main id="contenido">
       <slot />
     </main>
@@ -65,6 +65,6 @@ const org = {
 </html>
 
 <style is:global>
-  .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--lime); color: var(--deep); padding: 10px 16px; border-radius: 999px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--lime); color: var(--night); padding: 10px 16px; border-radius: 999px; }
   .skip:focus { left: 16px; }
 </style>

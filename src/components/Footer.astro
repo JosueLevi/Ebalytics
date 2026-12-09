@@ -9,55 +9,46 @@ const socials = [
 ].filter((s) => s.url);
 ---
 <footer>
-  <div class="cols">
+  <div class="top">
+    <div class="brand">
+      <img src="/logo-white.svg" alt="ebalytics" width="170" height="47" />
+      <p>Inteligencia de negocio y mejora continua para pymes.</p>
+    </div>
     <div>
-      <img src="/logo-white.svg" alt="ebalytics" width="160" height="44" class="logo" />
-      <p class="tag">Inteligencia de negocio y mejora continua para pymes.</p>
+      <h2>Dirección</h2>
+      <p>{SITE.city}</p>
     </div>
     <div>
       <h2>Contacto</h2>
-      <ul>
-        <li>{SITE.city}</li>
-        {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
-        {SITE.whatsapp && <li><a href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`}>WhatsApp {SITE.whatsapp}</a></li>}
-        {socials.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
-      </ul>
+      {SITE.whatsapp ? <a class="big" href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`}>{SITE.whatsapp}</a> : <a class="big" href="/#contacto">Escríbenos</a>}
+      {SITE.email && <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
+      {socials.length > 0 && <p class="soc">{socials.map((s) => <a href={s.url}>{s.label}</a>)}</p>}
     </div>
-    <div>
-      <h2>Nuestra especialidad</h2>
-      <ul>
-        <li><a href="/#servicios">Reportes financieros</a></li>
-        <li><a href="/#servicios">Reportes comerciales</a></li>
-        <li><a href="/#servicios">Reportes operativos</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Sobre Ebalytics</h2>
-      <ul>
-        <li><a href="/#metodo">Cómo trabajamos</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/#contacto">Agenda un diagnóstico</a></li>
-      </ul>
-    </div>
-    <div aria-hidden="true"></div>
   </div>
-  <div class="bar">
+  <div class="cols">
+    <div><h2>Servicios</h2><ul><li><a href="/#servicios">Reportes financieros</a></li><li><a href="/#servicios">Reportes comerciales</a></li><li><a href="/#servicios">Reportes operativos</a></li></ul></div>
+    <div><h2>Soluciones</h2><ul><li><a href="/#soluciones">Tableros en Power BI</a></li><li><a href="/#soluciones">Datos en SQL</a></li><li><a href="/#metodo">Mejora continua</a></li></ul></div>
+    <div><h2>Ebalytics</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li><li><a href="/#contacto">Agenda un diagnóstico</a></li></ul></div>
+  </div>
+  <div class="bottom">
     <span>© {year} Ebalytics</span>
     <span>Lima, Perú</span>
   </div>
 </footer>
 
 <style>
-  footer { position: relative; overflow: hidden; color: #fff; padding: clamp(56px, 7vw, 96px) 0 10px; }
-  footer::after { content: ''; position: absolute; right: 8%; top: -60px; width: clamp(160px, 20vw, 280px); aspect-ratio: 1; border-radius: 50%; background: #fff; z-index: 0; }
-  .cols { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 var(--gut); display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) minmax(0, .8fr); gap: 36px; }
-  .logo { height: 36px; width: auto; display: block; }
-  .tag { margin-top: 16px; max-width: 28ch; color: #c5d4f3; }
-  h2 { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #9fb2d9; margin-bottom: 16px; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+  footer { background: var(--night); color: #fff; padding: clamp(48px, 6vw, 80px) var(--gut) 28px; }
+  .top, .cols, .bottom { max-width: 1200px; margin: 0 auto; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+  .brand img { height: 40px; width: auto; display: block; }
+  .brand p { margin-top: 16px; color: #b9c8ea; max-width: 30ch; }
+  h2 { font: 600 15px var(--text); letter-spacing: 0; margin-bottom: 12px; color: #fff; }
+  .big { font-size: 30px; font-weight: 600; text-decoration: none; color: var(--lime); }
+  .soc { display: flex; gap: 16px; margin-top: 10px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 36px 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: #cdd9f3; }
   a { text-decoration: none; }
   a:hover { color: var(--lime); }
-  .bar { position: relative; z-index: 1; margin: clamp(48px, 6vw, 80px) 10px 0; background: var(--ice); color: var(--ink); border-radius: var(--r); padding: 22px var(--gut); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font: 12px var(--mono); }
-  @media (max-width: 960px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } footer::after { top: auto; bottom: 120px; right: -60px; } }
-  @media (max-width: 480px) { .cols { grid-template-columns: minmax(0, 1fr); } footer::after { display: none; } }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); color: #9fb0d6; font-size: 14px; }
+  @media (max-width: 760px) { .top, .cols { grid-template-columns: minmax(0, 1fr); } }
 </style>
