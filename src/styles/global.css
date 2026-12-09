@@ -1,12 +1,11 @@
 /* Ebalytics: estilo limpio y luminoso (referencia esarj.com).
    Fondo blanco y lavanda muy suave, un color de marca dominante (azul marino #10367D),
    lima #C7F464 como acento, tarjetas grandes redondeadas con sombra suave y botones píldora con flecha. */
-@import '@fontsource/barlow/300.css';
-@import '@fontsource/barlow/400.css';
-@import '@fontsource/barlow/500.css';
-@import '@fontsource/barlow/600.css';
-@import '@fontsource/barlow/700.css';
-@import '@fontsource/space-mono/400.css';
+@import '@fontsource/saira/300.css';
+@import '@fontsource/saira/400.css';
+@import '@fontsource/saira/500.css';
+@import '@fontsource/saira/600.css';
+@import '@fontsource/saira/700.css';
 
 :root {
   --navy: #10367d;
@@ -22,9 +21,9 @@
   --r: 28px;
   --gut: max(5vw, 20px);
   --shadow: 0 20px 50px -24px rgba(16, 54, 125, .28);
-  --text: 'Barlow', system-ui, sans-serif;
-  --display: 'Barlow', system-ui, sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
+  --text: 'Saira', system-ui, sans-serif;
+  --display: 'Saira', system-ui, sans-serif;
+  --mono: 'Saira', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; min-width: 0; }
