@@ -84,7 +84,7 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   <!-- INTRO AZUL -->
   <section class="panel blue solutions">
     <div class="wrap">
-      <h2>Inteligencia de negocio a medida, con foco en resultados</h2>
+      <div class="head"><h2>Inteligencia de negocio a medida, con foco en resultados</h2></div>
       <div class="sgrid">
         <div class="pic"><Dashboard /></div>
         <div class="copy">
@@ -152,7 +152,7 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   <!-- SERVICIOS: tres tarjetas de color -->
   <section class="services" id="servicios">
     <div class="wrap">
-      <h2 class="sr">Servicios</h2>
+      <div class="head light"><h2>Nuestros servicios</h2><p class="lead">Tres áreas, una sola versión de los números: conectamos tus fuentes de datos en SQL y las convertimos en tableros de Power BI.</p></div>
       <div class="cards" id="cards">
         {services.map((s) => (
           <article class={`svc ${s.cls}`}>
@@ -194,11 +194,11 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   <!-- MÉTODO -->
   <section class="panel navy method" id="metodo">
     <div class="wrap">
+      <div class="head">
+        <h2>Cómo trabajamos: mejora continua en cada vuelta</h2>
+        <p class="lead">Usamos el ciclo PHVA (Planificar, Hacer, Verificar, Actuar). Cada vuelta deja un reporte estandarizado y un proceso más claro, que se vuelven la base de la siguiente mejora.</p>
+      </div>
       <div class="mgrid">
-        <div>
-          <h2>Cómo trabajamos: mejora continua en cada vuelta</h2>
-          <p class="lead">Usamos el ciclo PHVA (Planificar, Hacer, Verificar, Actuar). Cada vuelta deja un reporte estandarizado y un proceso más claro, que se vuelven la base de la siguiente mejora.</p>
-        </div>
         <svg class="wheel" viewBox="-140 -140 280 280" role="img" aria-label="Ciclo Planificar, Hacer, Verificar, Actuar">
           <circle r="134" fill="none" stroke="#C7F464" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" class="spin" />
           <path d="M0 0 V-120 A120 120 0 0 1 120 0 Z" fill="#C7F464" />
@@ -214,7 +214,6 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
             <text x="-58" y="-48" fill="#fff">Actuar</text>
           </g>
         </svg>
-      </div>
       <ol class="steps">
         {steps.map((s) => (
           <li>
@@ -225,13 +224,14 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
           </li>
         ))}
       </ol>
+      </div>
     </div>
   </section>
 
   <!-- BLOG -->
   <section class="panel white blog">
     <div class="wrap">
-      <h2 class="small">Artículos e ideas</h2>
+      <div class="head"><h2>Artículos e ideas</h2><p class="lead">Ideas prácticas de inteligencia de negocio, finanzas y mejora continua para pymes.</p></div>
       <Carousel id="posts" count={posts.length} more={{ href: '/blog/', label: 'ver más artículos' }}>
         {posts.map((p, i) => (
           <a class="post" href={`/blog/${p.id}/`}>
@@ -304,7 +304,7 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
 
   /* intro azul */
   .panel.blue { background: var(--royal); color: #fff; }
-  .solutions h2 { max-width: 16ch; margin-bottom: clamp(36px, 5vw, 64px); }
+  .solutions .head { max-width: 640px; }
   .sgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
   .solutions .copy { display: grid; gap: 14px; color: #e5edff; }
   .solutions .copy .b { color: #fff; font-weight: 600; margin-top: 6px; }
@@ -343,6 +343,8 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .gr i.l { background: var(--lime); } .gr i.w { background: #fff; }
 
   /* servicios */
+  .services .head h2 { color: #fff; }
+  .services .head .lead { color: #cbd8f4; }
   .services { padding: clamp(50px, 6vw, 90px) var(--gut) clamp(80px, 9vw, 130px); }
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1120px; margin: 0 auto; }
   .svc { border-radius: var(--r); padding: clamp(32px, 3.5vw, 52px) clamp(22px, 3vw, 40px); display: grid; justify-items: center; text-align: center; gap: 22px; align-content: start; min-height: 440px; transition: transform .9s cubic-bezier(.2, .8, .2, 1); color: var(--deep); }
@@ -368,12 +370,11 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   .sec .tags { color: var(--navy); }
 
   /* método */
-  .mgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: clamp(28px, 5vw, 80px); align-items: center; }
-  .mgrid .lead { margin-top: 20px; }
+  .mgrid { display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
   .wheel { width: 100%; height: auto; overflow: visible; }
   .spin { transform-origin: 0 0; animation: spin 30s linear infinite; }
   @keyframes spin { to { transform: rotate(-360deg); } }
-  .steps { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .steps li { background: rgba(255, 255, 255, .07); border-radius: 28px; padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
   .steps .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--display); }
   .steps p { color: #cbd8f4; font-size: 14px; }
@@ -394,7 +395,6 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   @media (max-width: 1100px) {
     .acard { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .aimg { aspect-ratio: 16 / 8; }
-    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
