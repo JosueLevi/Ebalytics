@@ -215,22 +215,20 @@ const faq = [
 <script>
   // pestañas de servicios
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
-  // Cambio de área con transición en rombo: un rombo azul cubre la tarjeta desde el centro
-  // y luego el área nueva se abre desde el centro, también en rombo.
+  // Cambio de área: la tarjeta completa se voltea (giro 3D) y muestra el área nueva al otro lado
   const card = document.querySelector<HTMLElement>('.tabcard');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers: number[] = [];
-  const show = (t: HTMLButtonElement, animate: boolean) => {
+  const show = (t: HTMLButtonElement) => {
     tabs.forEach((b) => {
       const pane = document.getElementById(b.getAttribute('aria-controls')!);
-      if (!pane) return;
-      pane.classList.remove('entering');
-      pane.hidden = b !== t;
-      if (b === t && animate) { void pane.offsetWidth; pane.classList.add('entering'); }
+      if (pane) pane.hidden = b !== t;
     });
   };
   const select = (t: HTMLButtonElement) => {
-    if (t.getAttribute('aria-selected') === 'true') return;
+    const prevIndex = tabs.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+    const nextIndex = tabs.indexOf(t);
+    if (prevIndex === nextIndex) return;
     tabs.forEach((b) => {
       const on = b === t;
       b.setAttribute('aria-selected', String(on));
@@ -238,12 +236,18 @@ const faq = [
     });
     timers.forEach(clearTimeout);
     timers = [];
-    if (reduceMotion || !card) return show(t, false);
-    card.classList.remove('swap');
+    if (reduceMotion || !card) return show(t);
+    const dir = nextIndex > prevIndex ? 'fwd' : 'back';
+    card.classList.remove('flip-out', 'flip-in', 'fwd', 'back');
     void card.offsetWidth;
-    card.classList.add('swap');
-    timers.push(window.setTimeout(() => show(t, true), 420));
-    timers.push(window.setTimeout(() => card.classList.remove('swap'), 980));
+    card.classList.add('flip-out', dir);
+    timers.push(window.setTimeout(() => {
+      show(t);
+      card.classList.remove('flip-out');
+      void card.offsetWidth;
+      card.classList.add('flip-in');
+    }, 320));
+    timers.push(window.setTimeout(() => card.classList.remove('flip-in', 'fwd', 'back'), 760));
   };
   // Al desplazarse, la tarjeta queda fija y pasa de Finanzas a Comercial y a Operaciones
   const track = document.querySelector<HTMLElement>('.services .track');
@@ -327,21 +331,19 @@ const faq = [
   .pic { position: relative; }
 
   /* servicios */
-  .tabcard { padding: 0; color: var(--ink); background: var(--mist); border-color: transparent; box-shadow: none; }
+  .tabcard { padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4vw, 56px); color: var(--ink); background: var(--mist); border-color: transparent; box-shadow: none; }
   .pane { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-  .tabcard { display: grid; overflow: hidden; position: relative; isolation: isolate; }
-  .pane { grid-area: 1 / 1; background: var(--mist); padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4vw, 56px); }
+  .pin { perspective: 1600px; }
+  .tabcard { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
   .pane[hidden] { display: none; }
-  .tabcard::after { content: ''; position: absolute; inset: 0; z-index: 3; background: var(--navy); pointer-events: none; clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
-  .tabcard.swap::after { animation: rombo-cover .42s cubic-bezier(.55, 0, .45, 1) both; }
-  .pane.entering { position: relative; z-index: 4; animation: rombo-open .56s cubic-bezier(.55, 0, .25, 1) both; }
-  .pane.entering > * { animation: pane-in .6s cubic-bezier(.2, .8, .2, 1) .12s both; }
-  @keyframes rombo-cover { to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); } }
-  @keyframes rombo-open {
-    from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
-    to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); }
-  }
-  @keyframes pane-in { from { opacity: 0; transform: scale(.96); } }
+  .tabcard.flip-out.fwd { animation: flip-out-fwd .32s cubic-bezier(.55, 0, .9, .45) both; }
+  .tabcard.flip-out.back { animation: flip-out-back .32s cubic-bezier(.55, 0, .9, .45) both; }
+  .tabcard.flip-in.fwd { animation: flip-in-fwd .44s cubic-bezier(.1, .55, .35, 1) both; }
+  .tabcard.flip-in.back { animation: flip-in-back .44s cubic-bezier(.1, .55, .35, 1) both; }
+  @keyframes flip-out-fwd { to { transform: rotateY(-90deg) scale(.96); } }
+  @keyframes flip-out-back { to { transform: rotateY(90deg) scale(.96); } }
+  @keyframes flip-in-fwd { from { transform: rotateY(90deg) scale(.96); } }
+  @keyframes flip-in-back { from { transform: rotateY(-90deg) scale(.96); } }
   .ptext { display: grid; gap: 22px; justify-items: start; }
   .big { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; font-weight: 300; color: var(--navy); }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
