@@ -62,7 +62,7 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
           </g>
         )}
         {!SITE.heroVideo && <path d="M220 300 H290 V370 Z" fill="#071a40" transform="translate(0 -10)" />}
-        <rect x="0" y="740" width="400" height="60" fill="#b3e04d" />
+        {!SITE.heroVideo && <rect x="0" y="740" width="400" height="60" fill="#b3e04d" />}
       </svg>
       {SITE.heroVideo && (
         <div class="screen">
