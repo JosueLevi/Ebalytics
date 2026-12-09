@@ -215,25 +215,35 @@ const faq = [
 <script>
   // pestañas de servicios
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
-  // Cambio de área con transición en rombo: el área nueva se abre desde el centro
+  // Cambio de área con transición en rombo: un rombo azul cubre la tarjeta desde el centro
+  // y luego el área nueva se abre desde el centro, también en rombo.
+  const card = document.querySelector<HTMLElement>('.tabcard');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers: number[] = [];
+  const show = (t: HTMLButtonElement, animate: boolean) => {
+    tabs.forEach((b) => {
+      const pane = document.getElementById(b.getAttribute('aria-controls')!);
+      if (!pane) return;
+      pane.classList.remove('entering');
+      pane.hidden = b !== t;
+      if (b === t && animate) { void pane.offsetWidth; pane.classList.add('entering'); }
+    });
+  };
   const select = (t: HTMLButtonElement) => {
-    const prev = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
-    if (prev === t) return;
-    const prevPane = prev ? document.getElementById(prev.getAttribute('aria-controls')!) : null;
+    if (t.getAttribute('aria-selected') === 'true') return;
     tabs.forEach((b) => {
       const on = b === t;
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
-      const pane = document.getElementById(b.getAttribute('aria-controls')!);
-      if (!pane) return;
-      pane.classList.remove('entering', 'leaving');
-      pane.hidden = !on;
-      if (on) { void pane.offsetWidth; pane.classList.add('entering'); }
     });
-    if (prevPane) {
-      prevPane.classList.add('leaving');
-      setTimeout(() => prevPane.classList.remove('leaving'), 800);
-    }
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (reduceMotion || !card) return show(t, false);
+    card.classList.remove('swap');
+    void card.offsetWidth;
+    card.classList.add('swap');
+    timers.push(window.setTimeout(() => show(t, true), 420));
+    timers.push(window.setTimeout(() => card.classList.remove('swap'), 980));
   };
   // Al desplazarse, la tarjeta queda fija y pasa de Finanzas a Comercial y a Operaciones
   const track = document.querySelector<HTMLElement>('.services .track');
@@ -317,21 +327,21 @@ const faq = [
   .pic { position: relative; }
 
   /* servicios */
-  .tabcard { padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4vw, 56px); color: var(--ink); background: var(--mist); border-color: transparent; box-shadow: none; }
+  .tabcard { padding: 0; color: var(--ink); background: var(--mist); border-color: transparent; box-shadow: none; }
   .pane { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-  .tabcard { display: grid; overflow: hidden; }
-  .pane { grid-area: 1 / 1; background: var(--mist); }
+  .tabcard { display: grid; overflow: hidden; position: relative; isolation: isolate; }
+  .pane { grid-area: 1 / 1; background: var(--mist); padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4vw, 56px); }
   .pane[hidden] { display: none; }
-  .pane.leaving[hidden] { display: grid; z-index: 0; animation: pane-out .8s ease both; pointer-events: none; }
-  .pane.entering { position: relative; z-index: 1; animation: rombo .8s cubic-bezier(.65, 0, .35, 1) both; }
-  .pane.entering > * { animation: pane-in .8s cubic-bezier(.2, .8, .2, 1) .15s both; }
-  @keyframes rombo {
+  .tabcard::after { content: ''; position: absolute; inset: 0; z-index: 3; background: var(--navy); pointer-events: none; clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+  .tabcard.swap::after { animation: rombo-cover .42s cubic-bezier(.55, 0, .45, 1) both; }
+  .pane.entering { position: relative; z-index: 4; animation: rombo-open .56s cubic-bezier(.55, 0, .25, 1) both; }
+  .pane.entering > * { animation: pane-in .6s cubic-bezier(.2, .8, .2, 1) .12s both; }
+  @keyframes rombo-cover { to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); } }
+  @keyframes rombo-open {
     from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
     to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); }
   }
-  @keyframes pane-out { to { opacity: 0; transform: scale(.97); } }
   @keyframes pane-in { from { opacity: 0; transform: scale(.96); } }
-  @media (prefers-reduced-motion: reduce) { .pane.entering, .pane.entering > *, .pane.leaving[hidden] { animation: none; } .pane.leaving[hidden] { display: none; } }
   .ptext { display: grid; gap: 22px; justify-items: start; }
   .big { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; font-weight: 300; color: var(--navy); }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
