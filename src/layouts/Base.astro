@@ -61,6 +61,30 @@ const org = {
       <slot />
     </main>
     <Footer />
+    <script>
+      // Aparición suave del contenido al desplazarse por la página
+      const sel = [
+        'main .shead', 'main .tabs', 'main .tabcard', 'main .feat', 'main .steps > li', 'main .posts > *', 'main .qa',
+        'main .closing .intro', 'main .closing .two > *', 'main .top', 'main .row', 'main .prose > *', 'main .panel > *',
+        'footer .top > *', 'footer .cols > *',
+      ].join(',');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = [...document.querySelectorAll<HTMLElement>(sel)].filter((el) => !el.closest('.hero'));
+      items.forEach((el) => el.classList.add('reveal'));
+      // pequeño escalonado entre hermanos
+      items.forEach((el) => {
+        const sibs = [...(el.parentElement?.children ?? [])].filter((c) => c.classList.contains('reveal'));
+        const i = sibs.indexOf(el);
+        if (i > 0) el.style.transitionDelay = `${Math.min(i, 5) * 90}ms`;
+      });
+      if (reduce || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
+      else {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>
 
