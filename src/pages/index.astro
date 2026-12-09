@@ -246,8 +246,8 @@ const faq = [
       card.classList.remove('flip-out');
       void card.offsetWidth;
       card.classList.add('flip-in');
-    }, 320));
-    timers.push(window.setTimeout(() => card.classList.remove('flip-in', 'fwd', 'back'), 760));
+    }, 300));
+    timers.push(window.setTimeout(() => card.classList.remove('flip-in', 'fwd', 'back'), 820));
   };
   // Al desplazarse, la tarjeta queda fija y pasa de Finanzas a Comercial y a Operaciones
   const track = document.querySelector<HTMLElement>('.services .track');
@@ -333,17 +333,18 @@ const faq = [
   /* servicios */
   .tabcard { padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4vw, 56px); color: var(--ink); background: var(--mist); border-color: transparent; box-shadow: none; }
   .pane { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-  .pin { perspective: 1600px; }
+  .pin { perspective: 1400px; perspective-origin: 50% 40%; }
   .tabcard { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
   .pane[hidden] { display: none; }
-  .tabcard.flip-out.fwd { animation: flip-out-fwd .32s cubic-bezier(.55, 0, .9, .45) both; }
-  .tabcard.flip-out.back { animation: flip-out-back .32s cubic-bezier(.55, 0, .9, .45) both; }
-  .tabcard.flip-in.fwd { animation: flip-in-fwd .44s cubic-bezier(.1, .55, .35, 1) both; }
-  .tabcard.flip-in.back { animation: flip-in-back .44s cubic-bezier(.1, .55, .35, 1) both; }
-  @keyframes flip-out-fwd { to { transform: rotateY(-90deg) scale(.96); } }
-  @keyframes flip-out-back { to { transform: rotateY(90deg) scale(.96); } }
-  @keyframes flip-in-fwd { from { transform: rotateY(90deg) scale(.96); } }
-  @keyframes flip-in-back { from { transform: rotateY(-90deg) scale(.96); } }
+  .tabcard.flip-out.fwd { animation: flip-out-fwd .3s cubic-bezier(.5, 0, .85, .4) both; }
+  .tabcard.flip-out.back { animation: flip-out-back .3s cubic-bezier(.5, 0, .85, .4) both; }
+  .tabcard.flip-in.fwd { animation: flip-in-fwd .5s cubic-bezier(.2, 1.25, .45, 1) both; }
+  .tabcard.flip-in.back { animation: flip-in-back .5s cubic-bezier(.2, 1.25, .45, 1) both; }
+  /* volteo vertical: al bajar la tarjeta gira hacia arriba, al subir gira hacia abajo */
+  @keyframes flip-out-fwd { to { transform: rotateX(-90deg) scale(.94); filter: brightness(.82); } }
+  @keyframes flip-out-back { to { transform: rotateX(90deg) scale(.94); filter: brightness(.82); } }
+  @keyframes flip-in-fwd { from { transform: rotateX(90deg) scale(.94); filter: brightness(.82); } }
+  @keyframes flip-in-back { from { transform: rotateX(-90deg) scale(.94); filter: brightness(.82); } }
   .ptext { display: grid; gap: 22px; justify-items: start; }
   .big { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; font-weight: 300; color: var(--navy); }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
