@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroScene from '../components/HeroScene.astro';
 import Arrow from '../components/Arrow.astro';
 import Closing from '../components/Closing.astro';
 import { getCollection } from 'astro:content';
@@ -56,17 +55,19 @@ const faq = [
 <Base>
   <!-- PORTADA -->
   <section class="hero">
-    <div class="wrap hgrid">
+    <picture class="bg">
+      <source media="(max-width: 860px)" srcset="/img/portada-movil.webp" type="image/webp" />
+      <source srcset="/img/portada.webp" type="image/webp" />
+      <img src="/img/portada.jpg" alt="Reportes financieros en Power BI vistos en laptop y celular: ingresos, gastos, margen y flujo de caja" width="2000" height="857" fetchpriority="high" />
+    </picture>
+    <div class="wrap">
       <div class="copy">
         <h1>Tus reportes,<br /><b>listos para decidir</b></h1>
         <p class="lead">Ordenamos y estandarizamos los reportes financieros, comerciales y operativos de tu pyme en Power BI y SQL, para que decidas con datos y no con suposiciones.</p>
         <div class="cta">
-          <a class="btn primary" href="#contacto">Agenda un diagnóstico <Arrow /></a>
-          <a class="btn soft" href="#servicios">Ver servicios</a>
+          <a class="btn lime" href="#contacto">Agenda un diagnóstico <Arrow /></a>
+          <a class="btn ghost" href="#servicios">Ver servicios</a>
         </div>
-      </div>
-      <div class="pic">
-        <HeroScene />
       </div>
     </div>
   </section>
@@ -239,10 +240,15 @@ const faq = [
 
 <style>
   /* portada */
-  .hero { background: linear-gradient(180deg, #fff 0%, var(--mist) 100%); padding: clamp(48px, 7vw, 110px) var(--gut) clamp(64px, 8vw, 120px); overflow: hidden; }
-  .hgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .copy { display: grid; gap: 22px; }
-  .copy h1 { color: var(--navy); }
+  .hero { position: relative; isolation: isolate; background: #16152a; color: #fff; min-height: clamp(520px, 43vw, 760px); display: grid; align-items: center; padding: clamp(56px, 7vw, 110px) var(--gut); overflow: hidden; }
+  .hero .bg { position: absolute; inset: 0; z-index: -1; }
+  .hero .bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
+  .hero .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 14, 32, .78) 0%, rgba(14, 14, 32, .45) 38%, rgba(14, 14, 32, 0) 58%); }
+  .hero > .wrap { width: 100%; }
+  .copy { display: grid; gap: 22px; max-width: 540px; }
+  .copy h1 { color: #fff; }
+  .copy h1 b { color: var(--lime); }
+  .copy .lead { color: rgba(255, 255, 255, .82); }
   .copy .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .pic { position: relative; }
 
@@ -317,7 +323,13 @@ const faq = [
     .posts > :last-child { display: none; }
   }
   @media (max-width: 860px) {
-    .hgrid, .pane { grid-template-columns: minmax(0, 1fr); }
+    .pane { grid-template-columns: minmax(0, 1fr); }
+    .hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+    .hero .bg { order: 2; }
+    .hero .bg { position: relative; inset: auto; z-index: 0; margin: 36px calc(var(--gut) * -1) 0; }
+    .hero .bg::after { background: linear-gradient(180deg, #16152a 0%, rgba(22, 21, 42, 0) 25%); }
+    .hero .bg img { height: auto; aspect-ratio: 1100 / 813; }
+    .hero .wrap { position: relative; }
     .feat, .feat.rev { grid-template-columns: minmax(0, 1fr); }
     .fimg, .feat.rev .fimg { grid-column: 1; grid-row: 1; }
     .fcard, .feat.rev .fcard { grid-column: 1; grid-row: 2; margin: -60px 16px 0; }
