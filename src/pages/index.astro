@@ -273,6 +273,9 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   tick();
   setInterval(tick, 30000);
 
+  const hv = document.querySelector<HTMLVideoElement>('.hv');
+  if (hv && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
+
   const cards = document.getElementById('cards');
   if (cards && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
