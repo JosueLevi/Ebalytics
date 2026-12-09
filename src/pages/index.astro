@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Dashboard from '../components/Dashboard.astro';
+import HeroScene from '../components/HeroScene.astro';
 import Arrow from '../components/Arrow.astro';
 import Closing from '../components/Closing.astro';
 import { getCollection } from 'astro:content';
@@ -66,8 +66,7 @@ const faq = [
         </div>
       </div>
       <div class="pic">
-        <svg class="orb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#C7F464" /></svg>
-        <Dashboard />
+        <HeroScene />
       </div>
     </div>
   </section>
@@ -246,8 +245,6 @@ const faq = [
   .copy h1 { color: var(--navy); }
   .copy .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .pic { position: relative; }
-  .orb { position: absolute; width: 62%; right: -12%; top: -14%; z-index: 0; }
-  .pic :global(.dash) { position: relative; z-index: 1; }
 
   /* servicios */
   .lime-b { color: var(--lime) !important; }
@@ -321,7 +318,6 @@ const faq = [
   }
   @media (max-width: 860px) {
     .hgrid, .pane { grid-template-columns: minmax(0, 1fr); }
-    .orb { width: 50%; right: -8%; }
     .feat, .feat.rev { grid-template-columns: minmax(0, 1fr); }
     .fimg, .feat.rev .fimg { grid-column: 1; grid-row: 1; }
     .fcard, .feat.rev .fcard { grid-column: 1; grid-row: 2; margin: -60px 16px 0; }
