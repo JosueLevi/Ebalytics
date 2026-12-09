@@ -47,23 +47,26 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
 <Base heroNav>
   <!-- PORTADA: dos paneles como la referencia -->
   <section class="hero">
-    <div class="art" aria-hidden="true">
-      {SITE.heroVideo ? (
-        <video class="hv" src={SITE.heroVideo} poster={SITE.heroPoster || undefined} autoplay muted loop playsinline preload="metadata"></video>
-      ) : (
+    <div class:list={["art", { "has-video": SITE.heroVideo }]} aria-hidden="true">
       <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
         <rect width="400" height="800" fill="#C7F464" />
         <circle cx="150" cy="190" r="120" fill="#10367D" />
         <circle cx="150" cy="190" r="50" fill="#C7F464" />
         <rect x="150" y="180" width="130" height="20" fill="#C7F464" />
-        <g class="rise">
-          <rect x="40" y="560" width="70" height="180" rx="14" fill="#2e5bb5" />
-          <rect x="130" y="460" width="70" height="280" rx="14" fill="#10367D" opacity=".85" />
-          <rect x="220" y="350" width="70" height="390" rx="14" fill="#10367D" />
-        </g>
-        <path d="M220 300 H290 V370 Z" fill="#071a40" transform="translate(0 -10)" />
+        {!SITE.heroVideo && (
+          <g class="rise">
+            <rect x="40" y="560" width="70" height="180" rx="14" fill="#2e5bb5" />
+            <rect x="130" y="460" width="70" height="280" rx="14" fill="#10367D" opacity=".85" />
+            <rect x="220" y="350" width="70" height="390" rx="14" fill="#10367D" />
+          </g>
+        )}
+        {!SITE.heroVideo && <path d="M220 300 H290 V370 Z" fill="#071a40" transform="translate(0 -10)" />}
         <rect x="0" y="740" width="400" height="60" fill="#b3e04d" />
       </svg>
+      {SITE.heroVideo && (
+        <div class="screen">
+          <video class="hv" src={SITE.heroVideo} poster={SITE.heroPoster || undefined} autoplay muted loop playsinline preload="auto"></video>
+        </div>
       )}
       <p class="clock mono"><span>Lima</span> — <span id="clock">--:--</span></p>
     </div>
@@ -281,11 +284,14 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
 <style>
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   /* portada */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0; padding: 10px; min-height: min(100svh, 940px); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  @media (min-width: 901px) { .hero:has(.has-video) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr); } }
+  .hero { gap: 0; padding: 10px; min-height: min(100svh, 940px); }
   .art { position: relative; border-radius: var(--r) 0 0 var(--r); overflow: hidden; margin-right: calc(-1 * var(--r)); }
-  .art svg, .art .hv { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .art .hv { object-fit: cover; }
-  @media (prefers-reduced-motion: reduce) { .art .hv { display: none; } }
+  .art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .screen { position: absolute; z-index: 1; left: clamp(16px, 3vw, 40px); right: calc(var(--r) + clamp(12px, 2vw, 28px)); top: 50%; transform: translateY(-38%); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(7, 26, 64, .55), 0 0 0 6px #10367D; }
+  .screen .hv { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .rise rect { transform-box: fill-box; transform-origin: bottom; animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both; }
   .rise rect:nth-child(2) { animation-delay: .12s; } .rise rect:nth-child(3) { animation-delay: .24s; }
   @keyframes rise { from { transform: scaleY(0); } }
@@ -398,7 +404,10 @@ const catColor: Record<string, string> = { Finanzas: '#C7F464', Comercial: '#2e5
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
     .art { border-radius: var(--r) var(--r) 0 0; margin: 0 0 calc(-1 * var(--r)); height: clamp(300px, 60vw, 460px); }
-    .art svg { height: 100%; }
+    .art > svg { height: 100%; }
+    .screen { left: 16px; right: 16px; top: 72px; transform: none; }
+    .art.has-video { height: auto; aspect-ratio: auto; padding: 72px 0 calc(var(--r) + 20px); }
+    .art.has-video .screen { position: relative; top: auto; margin: 0 16px; left: auto; right: auto; }
     .intro { padding-top: clamp(56px, 8vw, 80px); }
     .sgrid, .mgrid { grid-template-columns: minmax(0, 1fr); }
     .wheel { max-width: 300px; justify-self: center; }
