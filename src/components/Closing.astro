@@ -71,7 +71,8 @@ import Arrow from './Arrow.astro';
 
 <style>
   .closing { background: linear-gradient(160deg, var(--royal) 0%, var(--navy) 55%, var(--night) 100%); color: #fff; padding: clamp(64px, 8vw, 110px) var(--gut) clamp(40px, 5vw, 64px); }
-  .intro { display: grid; gap: 14px; max-width: 720px; margin-bottom: clamp(32px, 4vw, 48px); }
+  .intro { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 720px; margin: 0 auto clamp(32px, 4vw, 48px); }
+  .intro p { max-width: 620px; }
   .intro h2 b { color: var(--lime); }
   .intro p { color: #cdd9f3; font-size: 18px; }
   .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
