@@ -251,8 +251,9 @@ const faq = [
     track.style.height = `${pin.offsetHeight + step * (tabs.length - 1)}px`;
     onScroll();
   };
+  let lockUntil = 0;
   const onScroll = () => {
-    if (!pinned || !track) return;
+    if (!pinned || !track || Date.now() < lockUntil) return;
     const y = -track.getBoundingClientRect().top + TOP;
     const i = Math.max(0, Math.min(tabs.length - 1, Math.floor((y + step * 0.5) / step)));
     if (tabs[i].getAttribute('aria-selected') !== 'true') select(tabs[i]);
@@ -270,7 +271,10 @@ const faq = [
 
   tabs.forEach((t, i) => {
     t.tabIndex = i === 0 ? 0 : -1;
-    t.addEventListener('click', () => { select(t); goTo(i); });
+    t.addEventListener('click', () => {
+      select(t);
+      if (goTo(i)) { lockUntil = Date.now() + 900; setTimeout(onScroll, 950); }
+    });
     t.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
