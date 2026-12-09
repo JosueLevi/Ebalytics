@@ -336,10 +336,12 @@ const faq = [
   .copy h1 b { color: #fff; font-weight: 600; }
   .copy .lead { color: rgba(255, 255, 255, .8); max-width: 500px; }
   @media (max-width: 1099px) {
-    .hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+    /* tablet y celular: primero la imagen (detrás del menú transparente) y luego el texto */
+    .hero { display: flex; flex-direction: column; min-height: 0; padding-top: 76px; padding-bottom: clamp(72px, 12vw, 96px); }
     .copy { max-width: 620px; }
-    .hero .bg { order: 2; position: relative; inset: auto; z-index: 0; padding: 0; display: block; margin: 24px calc(var(--gut) * -1) 0; -webkit-mask-image: none; mask-image: none; }
-    .hero .bg img { width: 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+    .hero .bg { order: 0; position: relative; inset: auto; z-index: 0; padding: 0; display: block; margin: 0 calc(var(--gut) * -1); -webkit-mask-image: none; mask-image: none; }
+    .hero .bg img { width: 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 72%, transparent 100%); }
+    .hero > .wrap { order: 1; margin-top: clamp(-56px, -6vw, -24px); position: relative; z-index: 1; }
   }
   .copy .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .pic { position: relative; }
