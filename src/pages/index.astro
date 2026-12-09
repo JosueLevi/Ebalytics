@@ -215,14 +215,25 @@ const faq = [
 <script>
   // pestañas de servicios
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
+  // Cambio de área con transición en rombo: el área nueva se abre desde el centro
   const select = (t: HTMLButtonElement) => {
+    const prev = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
+    if (prev === t) return;
+    const prevPane = prev ? document.getElementById(prev.getAttribute('aria-controls')!) : null;
     tabs.forEach((b) => {
       const on = b === t;
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
       const pane = document.getElementById(b.getAttribute('aria-controls')!);
-      if (pane) pane.hidden = !on;
+      if (!pane) return;
+      pane.classList.remove('entering', 'leaving');
+      pane.hidden = !on;
+      if (on) { void pane.offsetWidth; pane.classList.add('entering'); }
     });
+    if (prevPane) {
+      prevPane.classList.add('leaving');
+      setTimeout(() => prevPane.classList.remove('leaving'), 800);
+    }
   };
   // Al desplazarse, la tarjeta queda fija y pasa de Finanzas a Comercial y a Operaciones
   const track = document.querySelector<HTMLElement>('.services .track');
@@ -304,10 +315,19 @@ const faq = [
   /* servicios */
   .tabcard { padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4vw, 56px); color: var(--ink); background: var(--mist); border-color: transparent; box-shadow: none; }
   .pane { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .tabcard { display: grid; overflow: hidden; }
+  .pane { grid-area: 1 / 1; background: var(--mist); }
   .pane[hidden] { display: none; }
-  .pane:not([hidden]) { animation: pane-in .4s ease both; }
-  @keyframes pane-in { from { opacity: 0; transform: translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) { .pane:not([hidden]) { animation: none; } }
+  .pane.leaving[hidden] { display: grid; z-index: 0; animation: pane-out .8s ease both; pointer-events: none; }
+  .pane.entering { position: relative; z-index: 1; animation: rombo .8s cubic-bezier(.65, 0, .35, 1) both; }
+  .pane.entering > * { animation: pane-in .8s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  @keyframes rombo {
+    from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+    to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); }
+  }
+  @keyframes pane-out { to { opacity: 0; transform: scale(.97); } }
+  @keyframes pane-in { from { opacity: 0; transform: scale(.96); } }
+  @media (prefers-reduced-motion: reduce) { .pane.entering, .pane.entering > *, .pane.leaving[hidden] { animation: none; } .pane.leaving[hidden] { display: none; } }
   .ptext { display: grid; gap: 22px; justify-items: start; }
   .big { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; font-weight: 300; color: var(--navy); }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
