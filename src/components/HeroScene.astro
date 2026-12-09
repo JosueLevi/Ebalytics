@@ -26,7 +26,7 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`;
           <path d={d} id={`w${i}`} class="w" />
           <path d={d} class="flow" style={`animation-delay:${i * -0.4}s`} />
           <circle r="5" class="pulse">
-            <animateMotion dur={i < 3 ? '2.6s' : '1.8s'} begin={`${i * 0.45}s`} repeatCount="indefinite">
+            <animateMotion dur={i < 3 ? '2.6s' : '1.8s'} begin={`-${i * 0.45 + 0.1}s`} repeatCount="indefinite">
               <mpath href={`#w${i}`} />
             </animateMotion>
           </circle>
